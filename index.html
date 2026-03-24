@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfólio futurista cyberpunk de designer" />
+  <meta name="theme-color" content="#000000" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Yan Cauê Designer | Portfólio" />
+  <meta property="og:description" content="Design visual, branding e interfaces modernas para marcas digitais." />
+  <meta property="og:url" content="https://yancaue.me" />
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/127339610?v=4" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Yan Cauê Designer | Portfólio" />
+  <meta name="twitter:description" content="Design visual, branding e interfaces modernas para marcas digitais." />
+  <meta name="twitter:image" content="https://avatars.githubusercontent.com/u/127339610?v=4" />
+  <title>Yan Cauê Designer | Portfólio Cyberpunk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Yan Caue",
+      "jobTitle": "Designer",
+      "url": "https://yancaue.me",
+      "sameAs": [
+        "https://github.com/YanzinhoCaue",
+        "https://krin.tech"
+      ]
+    }
+  </script>
+</head>
+<body>
+  <canvas id="particle-bg" class="particle-bg-canvas" aria-hidden="true"></canvas>
+  <div class="bg-noise" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-vectors" aria-hidden="true"></div>
+  <div class="bg-design" aria-hidden="true"></div>
+  <div class="bg-lens" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header" id="home">
+    <div class="container nav-wrapper glass">
+      <a class="brand" href="#home" aria-label="Início">
+        <span class="brand-mark"></span>
+        <span class="brand-text">YAN CAUÊ DESIGNER</span>
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Menu principal">
+        <a href="#home">Home</a>
+        <a href="#projects">Projetos</a>
+        <div class="nav-dropdown" id="gallery-nav">
+          <button
+            id="gallery-toggle"
+            class="nav-dropdown-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="gallery-submenu"
+          >
+            Galerias
+          </button>
+          <div id="gallery-submenu" class="nav-dropdown-menu" role="menu" aria-label="Submenu de galerias">
+            <a href="#gallery" role="menuitem">Social Media</a>
+            <a href="#photography" role="menuitem">Fotografias</a>
+            <a href="#fashion-design" role="menuitem">Design de Moda</a>
+            <a href="#prints" role="menuitem">Estampas</a>
+            <a href="#brand-identity" role="menuitem">Identidade de Marcas</a>
+          </div>
+        </div>
+        <a href="#about">Sobre</a>
+        <a href="#services">Serviços</a>
+        <a href="#contact">Contato</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          id="theme-toggle"
+          class="theme-toggle"
+          type="button"
+          aria-label="Ativar tema claro"
+          title="Ativar tema claro"
+        >
+          <svg class="theme-icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4.25"></circle>
+            <line x1="12" y1="1.8" x2="12" y2="4.4"></line>
+            <line x1="12" y1="19.6" x2="12" y2="22.2"></line>
+            <line x1="1.8" y1="12" x2="4.4" y2="12"></line>
+            <line x1="19.6" y1="12" x2="22.2" y2="12"></line>
+            <line x1="4.7" y1="4.7" x2="6.6" y2="6.6"></line>
+            <line x1="17.4" y1="17.4" x2="19.3" y2="19.3"></line>
+            <line x1="4.7" y1="19.3" x2="6.6" y2="17.4"></line>
+            <line x1="17.4" y1="6.6" x2="19.3" y2="4.7"></line>
+          </svg>
+          <svg class="theme-icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M20.1 14.2A8.8 8.8 0 1 1 9.8 3.9a7 7 0 1 0 10.3 10.3z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section">
+      <div class="container">
+        <div class="hero-content reveal">
+          <p class="eyebrow">Universo Criativo de Yan Cauê Designer</p>
+          <h1>Interfaces e visuais de alto impacto para marcas digitais.</h1>
+          <p class="hero-subtitle">
+            Designer focado em experiências visuais, branding tecnológico e interfaces modernas.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#projects" class="btn btn-primary">Ver projetos</a>
+            <a href="https://wa.me/5535997209703" target="_blank" rel="noopener noreferrer" class="btn btn-outline">WhatsApp</a>
+            <a href="https://drive.google.com/uc?export=download&id=1pkhhmR7PhOkhNB4Z_cEJ18qMFdUmTJjf" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Baixar currículo</a>
+          </div>
+          <div class="hero-toolstack" aria-label="Ferramentas e especialidades">
+            <span>Photoshop Masterclass</span>
+            <span>Illustrator</span>
+            <span>CorelDRAW</span>
+            <span>Figma</span>
+            <span>After Effects</span>
+            <span>DaVinci Resolve</span>
+            <span>Premiere</span>
+            <span>Lightroom</span>
+            <span>CapCut</span>
+            <span>Canva</span>
+          </div>
+        </div>
+        <div class="hero-portrait-wrap reveal" aria-hidden="true">
+          <div class="hero-portrait-blob">
+            <div class="hero-portrait" id="home-portrait" role="img" aria-label="Foto de Yan Cauê"></div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-glow" aria-hidden="true"></div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Projetos</p>
+          <h2>Projetos Web Designer</h2>
+        </div>
+        <div id="projects-container" class="projects-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section" id="featured">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Conceitual</p>
+          <h2>Desenhos Digitalizados</h2>
+        </div>
+        <div class="carousel-shell glass reveal">
+          <button id="carousel-prev" class="carousel-btn" aria-label="Anterior">‹</button>
+          <div id="featured-carousel" class="featured-carousel" aria-live="polite"></div>
+          <button id="carousel-next" class="carousel-btn" aria-label="Próximo">›</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Posts</p>
+          <h2>Social Media</h2>
+        </div>
+        <div class="gallery-slider-shell reveal">
+          <button class="gallery-nav-btn" data-gallery-target="gallery-grid" data-direction="prev" aria-label="Galeria anterior">‹</button>
+          <div id="gallery-grid" class="gallery-grid" aria-live="polite"></div>
+          <button class="gallery-nav-btn" data-gallery-target="gallery-grid" data-direction="next" aria-label="Próxima galeria">›</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="photography">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Fotografias</p>
+          <h2>Nova Galeria</h2>
+        </div>
+        <div class="gallery-slider-shell reveal">
+          <button class="gallery-nav-btn" data-gallery-target="photography-grid" data-direction="prev" aria-label="Fotografias anteriores">‹</button>
+          <div id="photography-grid" class="gallery-grid" aria-live="polite"></div>
+          <button class="gallery-nav-btn" data-gallery-target="photography-grid" data-direction="next" aria-label="Próximas fotografias">›</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fashion-design">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Design de Moda</p>
+          <h2>Coleção Conceitual</h2>
+        </div>
+        <div class="gallery-slider-shell reveal">
+          <button class="gallery-nav-btn" data-gallery-target="fashion-grid" data-direction="prev" aria-label="Moda anterior">‹</button>
+          <div id="fashion-grid" class="gallery-grid" aria-live="polite"></div>
+          <button class="gallery-nav-btn" data-gallery-target="fashion-grid" data-direction="next" aria-label="Próximos itens de moda">›</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="prints">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Estampas</p>
+          <h2>Padronagens Criativas</h2>
+        </div>
+        <div class="gallery-slider-shell reveal">
+          <button class="gallery-nav-btn" data-gallery-target="prints-grid" data-direction="prev" aria-label="Estampas anteriores">‹</button>
+          <div id="prints-grid" class="gallery-grid" aria-live="polite"></div>
+          <button class="gallery-nav-btn" data-gallery-target="prints-grid" data-direction="next" aria-label="Próximas estampas">›</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="brand-identity">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Identidade de Marcas</p>
+          <h2>Branding e Sistemas Visuais</h2>
+        </div>
+        <div class="gallery-slider-shell reveal">
+          <button class="gallery-nav-btn" data-gallery-target="brand-identity-grid" data-direction="prev" aria-label="Branding anterior">‹</button>
+          <div id="brand-identity-grid" class="gallery-grid" aria-live="polite"></div>
+          <button class="gallery-nav-btn" data-gallery-target="brand-identity-grid" data-direction="next" aria-label="Próximos itens de branding">›</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about reveal glass">
+        <div class="about-avatar" id="profile-avatar" role="img" aria-label="Avatar do perfil GitHub"></div>
+        <div>
+          <p class="eyebrow">Sobre</p>
+          <h2 id="about-title">Desenvolvedor Front-End com mentalidade de produto</h2>
+          <p id="about-bio">
+            Desenvolvedor Front-End focado em Next.js, React e TypeScript. Atuo na construção de interfaces performáticas,
+            com atenção em design de interação, arquitetura de componentes e experiência do usuário.
+          </p>
+          <p id="github-stats">GitHub: 40 repositórios públicos • 33 seguidores • 113 seguindo</p>
+          <div class="chips" id="about-skills">
+            <span>Next.js</span>
+            <span>React</span>
+            <span>TypeScript</span>
+            <span>Tailwind</span>
+            <span>Styled Components</span>
+            <span>Jest</span>
+            <span>Front-End</span>
+            <span>Vector Design</span>
+            <span>CorelDRAW</span>
+            <span>Adobe Illustrator</span>
+            <span>Fotografia Editorial</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Serviços</p>
+          <h2>Como eu transformo sua ideia em resultado</h2>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <h3>Serviços</h3>
+            <ul>
+              <li>Social media e campanhas visuais</li>
+              <li>Identidade visual e brand kit</li>
+              <li>Landing pages com foco em conversão</li>
+              <li>Direção de arte para produtos digitais</li>
+            </ul>
+          </article>
+
+          <article class="service-card reveal">
+            <h3>Processo</h3>
+            <ul>
+              <li>1. Diagnóstico rápido e briefing</li>
+              <li>2. Conceito visual e referências</li>
+              <li>3. Produção com checkpoints</li>
+              <li>4. Entrega e refinamento final</li>
+            </ul>
+          </article>
+
+          <article class="service-card reveal">
+            <h3>Prazos</h3>
+            <ul>
+              <li>Peças avulsas: 2 a 4 dias</li>
+              <li>Pacotes social media: 5 a 10 dias</li>
+              <li>Branding essencial: 10 a 20 dias</li>
+              <li>Landing page: 7 a 15 dias</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container contact reveal">
+        <p class="eyebrow">Contato</p>
+        <h2>Vamos criar algo memorável.</h2>
+        <p id="contact-primary">Eloi Mendes - MG - Brasil • Disponível para freelas e projetos</p>
+        <div class="contact-links">
+          <a id="link-github" href="https://github.com/YanzinhoCaue" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub</a>
+          <a id="link-site" href="https://yancaue.me" target="_blank" rel="noopener noreferrer" aria-label="Site">Site</a>
+          <a id="link-company" href="https://krin.tech" target="_blank" rel="noopener noreferrer" aria-label="Krin Tech">Krin.tech</a>
+          <a id="link-whatsapp" href="https://wa.me/5535997209703" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">WhatsApp</a>
+          <a id="link-cv" href="https://drive.google.com/uc?export=download&id=1pkhhmR7PhOkhNB4Z_cEJ18qMFdUmTJjf" target="_blank" rel="noopener noreferrer" aria-label="Baixar currículo">Currículo</a>
+          <a id="cta-contact" href="https://github.com/YanzinhoCaue" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Acessar perfil</a>
+        </div>
+
+        <form id="brief-form" class="brief-form" action="https://formsubmit.co/contact@yancaue.me" method="POST">
+          <h3>Envie um brief rápido</h3>
+          <input type="hidden" name="_subject" value="Novo brief recebido pelo portfólio" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_template" value="table" />
+          <div class="brief-grid">
+            <label>
+              Nome
+              <input type="text" name="nome" autocomplete="name" required />
+            </label>
+            <label>
+              E-mail
+              <input type="email" name="email" autocomplete="email" required />
+            </label>
+            <label class="brief-full">
+              Projeto
+              <textarea name="projeto" rows="4" required placeholder="Descreva objetivo, prazo e referência visual"></textarea>
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary">Enviar brief</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <a class="mobile-cta" href="https://wa.me/5535997209703" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">
+    WhatsApp
+  </a>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>© <span id="year"></span> Yan Cauê Designer — Todos os direitos reservados.</small>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="Visualização de imagem">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Fechar">×</button>
+    <img id="lightbox-image" src="" alt="Visualização ampliada" />
+  </div>
+
+  <div id="compare-modal" class="compare-modal" aria-hidden="true" role="dialog" aria-label="Comparação de desenho e versão digitalizada">
+    <button class="compare-modal-close" id="compare-modal-close" aria-label="Fechar comparação">×</button>
+    <div class="compare-stage" id="compare-stage">
+      <img id="compare-base-image" class="compare-stage-image" src="" alt="Imagem desenhada" />
+      <div class="compare-stage-overlay" id="compare-stage-overlay">
+        <img id="compare-overlay-image" class="compare-stage-image" src="" alt="Imagem digitalizada" />
+      </div>
+      <div class="compare-stage-handle" id="compare-stage-handle" aria-hidden="true">
+        <span class="compare-arrow compare-arrow-left">‹</span>
+        <span class="compare-arrow compare-arrow-right">›</span>
+      </div>
+    </div>
+    <p class="compare-modal-caption" id="compare-modal-caption"></p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
