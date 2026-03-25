@@ -79,53 +79,37 @@ const projects = [
   }
 ];
 
-const featuredCarouselItems = [
-  {
-    title: "Comparação 01",
-    sketchImage: "https://i.ibb.co/BHxtRs43/image-6.jpg",
-    digitalImage: "https://i.ibb.co/JRQWfkxy/f3a3f7aafa6c394424c918b61f9129cc.jpg"
-  },
-  {
-    title: "Comparação 02",
-    sketchImage: "https://i.ibb.co/TMJ2386c/52993f5f17f268c4472af1aa3d4be405.jpg",
-    digitalImage: "https://i.ibb.co/twGjDRXR/image-2.jpg"
-  },
-  {
-    title: "Comparação 03",
-    sketchImage: "https://i.ibb.co/5Wg3n8Zz/image-8.jpg",
-    digitalImage: "https://i.ibb.co/RpRGZxkp/bdc9d3ff4b77650419d7c54698171030.jpg"
-  },
-  {
-    title: "Comparação 04",
-    sketchImage: "https://i.ibb.co/Zzht7nTg/image-3.jpg",
-    digitalImage: "https://i.ibb.co/cc0wSt5j/aab941526a76081bcd26315a1ef9a4ea.jpg"
-  },
-  {
-    title: "Comparação 05",
-    sketchImage: "https://i.ibb.co/yBN0nCbQ/2cb93c030385f57392fb941f40b5f985.jpg",
-    digitalImage: "https://i.ibb.co/zH7MJDn9/image-4.jpg"
-  },
-  {
-    title: "Comparação 06",
-    sketchImage: "https://i.ibb.co/pvg10vFj/image-10.jpg",
-    digitalImage: "https://i.ibb.co/kPFwSSy/900259849e0fe344407797c170506f4c.jpg"
-  },
-  {
-    title: "Comparação 07",
-    sketchImage: "https://i.ibb.co/nsMM6j5p/0d871997d3c4017873cabf7c38276997.jpg",
-    digitalImage: "https://i.ibb.co/mr7X4Tqj/image-7.jpg"
-  },
-  {
-    title: "Comparação 08",
-    sketchImage: "https://i.ibb.co/Dgjtdbm5/25864eadd1c33a27f470a71e5b6e031a.jpg",
-    digitalImage: "https://i.ibb.co/q39C5dQt/image-9.jpg"
-  },
-  {
-    title: "Comparação 09",
-    sketchImage: "https://i.ibb.co/BHDfPWn9/image-5.jpg",
-    digitalImage: "https://i.ibb.co/zTfqFp1F/270a2bfd7fb0b3be8f8bd73faee79a09.jpg"
-  }
+let featuredCarouselItems = [];
+
+const FEATURED_ALBUM_URLS = {
+  sketch: "https://ibb.co/album/T1gJrP",
+  digital: "https://ibb.co/album/qNshYj"
+};
+const FEATURED_ALBUM_FETCHERS = [
+  (albumUrl) => albumUrl,
+  (albumUrl) => `https://r.jina.ai/http://${albumUrl.replace(/^https?:\/\//, "")}`
 ];
+const FEATURED_ALBUM_FETCH_TIMEOUT_MS = 7000;
+const FEATURED_ALBUM_MIN_MATCHES = 1;
+const FEATURED_ALBUM_SORT_ASC = true;
+const FEATURED_ALBUM_SORT_QUERIES = ["sort=date_asc", "", "sort=name_asc"];
+const FEATURED_ALBUM_CACHE_TTL_MS = 10 * 60 * 1000;
+const FEATURED_COMPARE_LABEL = "Desenho x Realismo";
+const FEATURED_STATUS_MESSAGES = {
+  loading: "Carregando comparações dos álbuns...",
+  notFound: "Não foi possível ler os álbuns informados.",
+  noPairs: "Não encontrei pares por número entre os álbuns de desenho e realismo.",
+  failed: "Não foi possível carregar os álbuns agora. Tente novamente em instantes."
+};
+const FEATURED_BATCH_SIZE = 4;
+const IMAGE_PLACEHOLDER =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='18'%3E%3Crect width='100%25' height='100%25' fill='%23090909'/%3E%3C/svg%3E";
+const featuredCarouselState = {
+  renderedCount: 0,
+  lazyObserver: null,
+  lastItemObserver: null
+};
+const featuredAlbumCache = new Map();
 
 const photographyGalleryItems = [
   {
@@ -289,6 +273,567 @@ const compareState = {
   active: false
 };
 
+function extractNumberFromText(value) {
+  const matches = String(value || "").match(/\d+/g);
+  if (!matches || !matches.length) return null;
+  return String(Number.parseInt(matches[0], 10));
+}
+
+function scoreImageForOrder(image, orderId) {
+  const title = String(image?.title || "").trim().toLowerCase();
+  if (!title || !orderId) return 0;
+
+  const normalizedOrder = String(Number.parseInt(orderId, 10));
+  if (!normalizedOrder) return 0;
+
+  // Melhor caso: título exatamente igual ao número da comparação.
+  if (new RegExp(`^0*${normalizedOrder}$`).test(title)) {
+    return 4;
+  }
+
+  // Ex.: "83.png" ou "83.jpg".
+  if (new RegExp(`^0*${normalizedOrder}\\.(png|jpg|jpeg|webp|gif)$`).test(title)) {
+    return 3;
+  }
+
+  // Caso com sufixo (ex.: "83 (1)", "83-1").
+  if (new RegExp(`^0*${normalizedOrder}([\\s_-]|\\()`).test(title)) {
+    return 1;
+  }
+
+  if (new RegExp(`\\b0*${normalizedOrder}\\b`).test(title)) {
+    return 2;
+  }
+
+  return 0;
+}
+
+function pickPreferredImage(currentImage, nextImage, orderId) {
+  if (!currentImage) return nextImage;
+  if (!nextImage) return currentImage;
+
+  const currentScore = scoreImageForOrder(currentImage, orderId);
+  const nextScore = scoreImageForOrder(nextImage, orderId);
+
+  if (nextScore > currentScore) return nextImage;
+  if (currentScore > nextScore) return currentImage;
+
+  // Em empate, preferimos o título mais curto (tende a ser a versão principal).
+  return String(nextImage.title || "").length < String(currentImage.title || "").length
+    ? nextImage
+    : currentImage;
+}
+
+function buildOrderedCandidatesByNumber(images) {
+  const grouped = new Map();
+
+  images.forEach((image) => {
+    if (!image?.orderId || !image?.image) return;
+    const current = grouped.get(image.orderId) || [];
+    current.push(image);
+    grouped.set(image.orderId, current);
+  });
+
+  grouped.forEach((candidates, orderId) => {
+    candidates.sort((a, b) => {
+      const scoreDiff = scoreImageForOrder(b, orderId) - scoreImageForOrder(a, orderId);
+      if (scoreDiff !== 0) return scoreDiff;
+      return String(a.title || "").length - String(b.title || "").length;
+    });
+
+    const uniqueCandidates = [];
+    const seenUrls = new Set();
+    candidates.forEach((candidate) => {
+      if (seenUrls.has(candidate.image)) return;
+      seenUrls.add(candidate.image);
+      uniqueCandidates.push(candidate);
+    });
+
+    grouped.set(orderId, uniqueCandidates);
+  });
+
+  return grouped;
+}
+
+function applyImageCandidatesWithFallback(imgElement, candidates, altText) {
+  if (!imgElement) return;
+
+  const urls = Array.from(new Set((candidates || []).filter(Boolean)));
+
+  if (!urls.length) {
+    imgElement.alt = altText;
+    imgElement.src = IMAGE_PLACEHOLDER;
+    return;
+  }
+
+  let index = 0;
+  imgElement.alt = altText;
+  imgElement.onerror = () => {
+    index += 1;
+    if (index < urls.length) {
+      imgElement.src = urls[index];
+      return;
+    }
+
+    imgElement.onerror = null;
+    imgElement.src = IMAGE_PLACEHOLDER;
+  };
+
+  imgElement.src = urls[index];
+}
+
+async function fetchTextWithTimeout(url, timeoutMs = FEATURED_ALBUM_FETCH_TIMEOUT_MS) {
+  const controller = new AbortController();
+  const timeoutId = window.setTimeout(() => controller.abort(), timeoutMs);
+
+  try {
+    const response = await fetch(url, { signal: controller.signal });
+    if (!response.ok) return null;
+    return await response.text();
+  } catch {
+    return null;
+  } finally {
+    window.clearTimeout(timeoutId);
+  }
+}
+
+function parseAlbumItemsFromHtml(htmlText) {
+  if (!htmlText) return [];
+
+  const parser = new DOMParser();
+  const documentFragment = parser.parseFromString(htmlText, "text/html");
+  const dataItems = documentFragment.querySelectorAll(".list-item[data-object]");
+  const parsedItems = [];
+
+  dataItems.forEach((element) => {
+    const encodedPayload = element.getAttribute("data-object");
+    if (!encodedPayload) return;
+
+    let payload = null;
+    try {
+      payload = JSON.parse(decodeURIComponent(encodedPayload));
+    } catch {
+      try {
+        payload = JSON.parse(encodedPayload);
+      } catch {
+        payload = null;
+      }
+    }
+
+    if (!payload) return;
+
+    const imageUrl =
+      payload?.display_url ||
+      payload?.medium?.url ||
+      payload?.image?.url ||
+      payload?.url ||
+      payload?.thumb?.url;
+
+    if (!imageUrl) return;
+
+    const title = payload?.title || payload?.name || payload?.filename || element.getAttribute("data-title") || "Imagem";
+    const source = `${title} ${payload?.filename || ""} ${payload?.name || ""}`;
+
+    parsedItems.push({
+      title,
+      image: imageUrl,
+      orderId: extractNumberFromText(source)
+    });
+  });
+
+  if (parsedItems.length) {
+    return parsedItems;
+  }
+
+  // Fallback para HTML bruto quando não há data-object no markup.
+  const rawImageRegex = /https?:\/\/i\.ibb\.co\/[^"'\s)]+/g;
+  let rawUrlMatch = rawImageRegex.exec(htmlText);
+  while (rawUrlMatch) {
+    const image = rawUrlMatch[0];
+    const fileName = image.split("/").pop() || "Imagem";
+    const cleanFileName = fileName.split("?")[0];
+    const title = cleanFileName;
+    const orderId = extractNumberFromText(cleanFileName);
+
+    // Mantemos apenas itens numerados para evitar capturar assets não relacionados.
+    if (orderId) {
+      parsedItems.push({
+        title,
+        image,
+        orderId
+      });
+    }
+
+    rawUrlMatch = rawImageRegex.exec(htmlText);
+  }
+
+  if (parsedItems.length) {
+    return parsedItems;
+  }
+
+  // Fallback para respostas em Markdown (ex.: r.jina.ai).
+  const markdownRegex = /\[!\[[^\]]*?:\s*([^\]]+)\]\((https?:\/\/[^)]+)\)\]/g;
+  let match = markdownRegex.exec(htmlText);
+  while (match) {
+    const title = match[1] || "Imagem";
+    const image = match[2];
+
+    parsedItems.push({
+      title,
+      image,
+      orderId: extractNumberFromText(title)
+    });
+
+    match = markdownRegex.exec(htmlText);
+  }
+
+  return parsedItems;
+}
+
+function extractNextAlbumPageQuery(htmlText) {
+  if (!htmlText) return null;
+  const match = htmlText.match(/page=\d+&(?:amp;)?seek=[^"'\s<]+/i);
+  return match ? match[0].replace(/amp;/g, "") : null;
+}
+
+function buildAlbumPageUrl(albumUrl, sortQuery = "", nextQuery = "") {
+  const url = new URL(albumUrl);
+  const params = new URLSearchParams(url.search);
+
+  if (sortQuery) {
+    const sortParams = new URLSearchParams(sortQuery);
+    sortParams.forEach((value, key) => {
+      params.set(key, value);
+    });
+  }
+
+  if (nextQuery) {
+    const nextParams = new URLSearchParams(nextQuery);
+    const page = nextParams.get("page");
+    const seek = nextParams.get("seek");
+    if (page) params.set("page", page);
+    if (seek) params.set("seek", seek);
+  }
+
+  url.search = params.toString();
+  return url.toString();
+}
+
+function dedupeAlbumItems(items) {
+  const seenImages = new Set();
+  const unique = [];
+
+  items.forEach((item) => {
+    if (!item?.image || seenImages.has(item.image)) return;
+    seenImages.add(item.image);
+    unique.push(item);
+  });
+
+  return unique;
+}
+
+function extractAlbumImageCount(htmlText) {
+  if (!htmlText) return 0;
+  const countMatch = htmlText.match(/data-text="image-count"\s*>\s*(\d+)/i);
+  if (!countMatch) return 0;
+  return Number.parseInt(countMatch[1], 10) || 0;
+}
+
+function getCachedAlbumItems(albumUrl) {
+  const now = Date.now();
+  const memoryEntry = featuredAlbumCache.get(albumUrl);
+  if (memoryEntry && now - memoryEntry.timestamp < FEATURED_ALBUM_CACHE_TTL_MS) {
+    return memoryEntry.items;
+  }
+
+  try {
+    const raw = window.localStorage.getItem(`featured-album-cache:${albumUrl}`);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed?.timestamp || !Array.isArray(parsed?.items)) return null;
+    if (now - parsed.timestamp >= FEATURED_ALBUM_CACHE_TTL_MS) return null;
+
+    featuredAlbumCache.set(albumUrl, {
+      timestamp: parsed.timestamp,
+      items: parsed.items
+    });
+
+    return parsed.items;
+  } catch {
+    return null;
+  }
+}
+
+function setCachedAlbumItems(albumUrl, items) {
+  const payload = {
+    timestamp: Date.now(),
+    items
+  };
+
+  featuredAlbumCache.set(albumUrl, payload);
+
+  try {
+    window.localStorage.setItem(`featured-album-cache:${albumUrl}`, JSON.stringify(payload));
+  } catch {
+    // Se localStorage estiver indisponivel, mantemos apenas cache em memoria.
+  }
+}
+
+async function fetchAlbumItemsFromUrl(albumUrl) {
+  const cached = getCachedAlbumItems(albumUrl);
+  if (cached?.length) {
+    return cached;
+  }
+
+  const MAX_PAGES = 6;
+
+  for (const buildUrl of FEATURED_ALBUM_FETCHERS) {
+    const allItems = [];
+    let expectedCount = 0;
+
+    for (const sortQuery of FEATURED_ALBUM_SORT_QUERIES) {
+      const visitedQueries = new Set();
+      let nextQuery = "";
+      let pageCount = 0;
+
+      while (pageCount < MAX_PAGES) {
+        const currentAlbumUrl = buildAlbumPageUrl(albumUrl, sortQuery, nextQuery);
+        const candidateUrl = buildUrl(currentAlbumUrl);
+        const htmlText = await fetchTextWithTimeout(candidateUrl);
+        if (!htmlText) break;
+
+        if (!expectedCount) {
+          expectedCount = extractAlbumImageCount(htmlText);
+        }
+
+        const pageItems = parseAlbumItemsFromHtml(htmlText);
+        if (pageItems.length) {
+          allItems.push(...pageItems);
+          const uniqueCount = dedupeAlbumItems(allItems).length;
+          if (expectedCount && uniqueCount >= expectedCount) {
+            const completeItems = dedupeAlbumItems(allItems);
+            setCachedAlbumItems(albumUrl, completeItems);
+            return completeItems;
+          }
+        }
+
+        const discoveredNextQuery = extractNextAlbumPageQuery(htmlText);
+        if (!discoveredNextQuery || visitedQueries.has(discoveredNextQuery)) {
+          break;
+        }
+
+        visitedQueries.add(discoveredNextQuery);
+        nextQuery = discoveredNextQuery;
+        pageCount += 1;
+      }
+
+      const partialUniqueCount = dedupeAlbumItems(allItems).length;
+      if (expectedCount && partialUniqueCount >= expectedCount) {
+        break;
+      }
+    }
+
+    const items = dedupeAlbumItems(allItems);
+
+    if (items.length) {
+      setCachedAlbumItems(albumUrl, items);
+      return items;
+    }
+  }
+
+  return [];
+}
+
+function buildComparisonItems(sketchImages, digitalImages) {
+  const sketchByNumber = buildOrderedCandidatesByNumber(sketchImages);
+  const digitalByNumber = buildOrderedCandidatesByNumber(digitalImages);
+
+  const pairedNumbers = [...sketchByNumber.keys()]
+    .filter((numberId) => digitalByNumber.has(numberId))
+    .sort((a, b) => (FEATURED_ALBUM_SORT_ASC ? Number(a) - Number(b) : Number(b) - Number(a)));
+
+  if (pairedNumbers.length >= FEATURED_ALBUM_MIN_MATCHES) {
+    return pairedNumbers.map((numberId) => ({
+      title: `Comparação ${String(numberId).padStart(2, "0")}`,
+      sketchImage: sketchByNumber.get(numberId)[0].image,
+      digitalImage: digitalByNumber.get(numberId)[0].image,
+      sketchCandidates: sketchByNumber.get(numberId).map((item) => item.image),
+      digitalCandidates: digitalByNumber.get(numberId).map((item) => item.image),
+      compareId: numberId
+    }));
+  }
+
+  const fallbackSize = Math.min(sketchImages.length, digitalImages.length);
+  return Array.from({ length: fallbackSize }).map((_, index) => ({
+    title: `Comparação ${String(index + 1).padStart(2, "0")}`,
+    sketchImage: sketchImages[index].image,
+    digitalImage: digitalImages[index].image,
+    compareId: String(index + 1)
+  }));
+}
+
+function setupFeaturedLazyObserver() {
+  if (!featuredCarousel) return;
+
+  if (!featuredCarouselState.lazyObserver) {
+    featuredCarouselState.lazyObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const img = entry.target;
+        const source = img.getAttribute("data-src");
+        if (source) {
+          img.src = source;
+          img.removeAttribute("data-src");
+          img.classList.add("loaded");
+        }
+        observer.unobserve(img);
+      });
+    }, {
+      root: featuredCarousel,
+      rootMargin: "220px 0px",
+      threshold: 0.01
+    });
+  }
+
+  featuredCarousel.querySelectorAll("img[data-src]").forEach((img) => {
+    featuredCarouselState.lazyObserver.observe(img);
+  });
+}
+
+function setupFeaturedLastItemObserver() {
+  if (!featuredCarousel || !featuredCarouselItems.length) return;
+
+  if (!featuredCarouselState.lastItemObserver) {
+    featuredCarouselState.lastItemObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        renderMoreFeaturedItems(FEATURED_BATCH_SIZE);
+      });
+    }, {
+      root: featuredCarousel,
+      rootMargin: "240px 0px",
+      threshold: 0.01
+    });
+  }
+
+  featuredCarouselState.lastItemObserver.disconnect();
+  const lastItem = featuredCarousel.querySelector(".featured-item:last-child");
+  if (lastItem) {
+    featuredCarouselState.lastItemObserver.observe(lastItem);
+  }
+}
+
+function renderFeaturedStatus(message, type = "info") {
+  if (!featuredCarousel) return;
+  featuredCarousel.innerHTML = `<div class="featured-status featured-status-${type}" role="status">${message}</div>`;
+}
+
+function createFeaturedCard(itemData) {
+  const item = document.createElement("article");
+  item.className = "featured-item";
+
+  const itemTitle = itemData.title || "Comparação";
+
+  item.addEventListener("click", () => {
+    openCompareModal(itemData);
+  });
+
+  item.innerHTML = `
+    <div class="before-after-preview" style="--split:50%;" aria-hidden="true">
+      <img src="${IMAGE_PLACEHOLDER}" alt="${itemTitle} - desenho" loading="lazy" decoding="async" />
+      <div class="before-after-overlay">
+        <img src="${IMAGE_PLACEHOLDER}" alt="${itemTitle} - digitalizado" loading="lazy" decoding="async" />
+      </div>
+      <div class="before-after-handle">
+        <span class="compare-arrow compare-arrow-left">‹</span>
+        <span class="compare-arrow compare-arrow-right">›</span>
+      </div>
+    </div>
+    <div class="body">
+      <p class="project-meta">${FEATURED_COMPARE_LABEL}</p>
+      <h3>${itemTitle}</h3>
+      <p>Clique para abrir em tela cheia e arrastar a linha de comparação.</p>
+    </div>
+  `;
+
+  const sketchImageEl = item.querySelector(".before-after-preview > img");
+  const digitalImageEl = item.querySelector(".before-after-overlay img");
+
+  applyImageCandidatesWithFallback(
+    sketchImageEl,
+    itemData.sketchCandidates || [itemData.sketchImage],
+    `${itemTitle} - desenho`
+  );
+  applyImageCandidatesWithFallback(
+    digitalImageEl,
+    itemData.digitalCandidates || [itemData.digitalImage],
+    `${itemTitle} - digitalizado`
+  );
+
+  return item;
+}
+
+function renderMoreFeaturedItems(amount = FEATURED_BATCH_SIZE) {
+  if (!featuredCarousel || !featuredCarouselItems.length) return;
+
+  const start = featuredCarouselState.renderedCount;
+  const end = Math.min(start + amount, featuredCarouselItems.length);
+  if (start >= end) return;
+
+  const fragment = document.createDocumentFragment();
+
+  for (let index = start; index < end; index += 1) {
+    fragment.appendChild(createFeaturedCard(featuredCarouselItems[index]));
+  }
+
+  featuredCarousel.appendChild(fragment);
+  featuredCarouselState.renderedCount = end;
+  setupFeaturedLazyObserver();
+  setupFeaturedLastItemObserver();
+}
+
+function loadMoreFeaturedItemsIfNeeded() {
+  if (!featuredCarousel || !featuredCarouselItems.length) return;
+
+  const nearEnd = featuredCarousel.scrollLeft + featuredCarousel.clientWidth >= featuredCarousel.scrollWidth - featuredCarousel.clientWidth * 0.9;
+  if (nearEnd) {
+    renderMoreFeaturedItems(FEATURED_BATCH_SIZE);
+  }
+}
+
+async function hydrateFeaturedCarouselFromImgBB() {
+  renderFeaturedStatus(FEATURED_STATUS_MESSAGES.loading, "loading");
+
+  try {
+    const [sketchAlbumImages, digitalAlbumImages] = await Promise.all([
+      fetchAlbumItemsFromUrl(FEATURED_ALBUM_URLS.sketch),
+      fetchAlbumItemsFromUrl(FEATURED_ALBUM_URLS.digital)
+    ]);
+
+    const sketchImages = sketchAlbumImages;
+    const digitalImages = digitalAlbumImages;
+
+    if (!sketchImages.length || !digitalImages.length) {
+      renderFeaturedStatus(FEATURED_STATUS_MESSAGES.notFound, "error");
+      return;
+    }
+
+    featuredCarouselItems = buildComparisonItems(sketchImages, digitalImages);
+
+    if (!featuredCarouselItems.length) {
+      renderFeaturedStatus(FEATURED_STATUS_MESSAGES.noPairs, "error");
+      return;
+    }
+
+    featuredCarousel.innerHTML = "";
+    featuredCarouselState.renderedCount = 0;
+    renderMoreFeaturedItems(FEATURED_BATCH_SIZE);
+    renderMoreFeaturedItems(Math.min(2, featuredCarouselItems.length - featuredCarouselState.renderedCount));
+  } catch {
+    renderFeaturedStatus(FEATURED_STATUS_MESSAGES.failed, "error");
+  }
+}
+
 const githubProfileData = {
   name: "Yan Cauê",
   role: "Desenvolvedor Front-End",
@@ -378,38 +923,7 @@ function renderProjects() {
 }
 
 function renderFeaturedCarousel() {
-  featuredCarousel.innerHTML = "";
-
-  featuredCarouselItems.forEach((itemData) => {
-    const item = document.createElement("article");
-    item.className = "featured-item";
-
-    const itemTitle = itemData.title || "Comparação";
-
-    item.addEventListener("click", () => {
-      openCompareModal(itemData);
-    });
-
-    item.innerHTML = `
-      <div class="before-after-preview" style="--split:50%;" aria-hidden="true">
-        <img src="${itemData.sketchImage}" alt="${itemTitle} - desenho" loading="lazy" decoding="async" />
-        <div class="before-after-overlay">
-          <img src="${itemData.digitalImage}" alt="${itemTitle} - digitalizado" loading="lazy" decoding="async" />
-        </div>
-        <div class="before-after-handle">
-          <span class="compare-arrow compare-arrow-left">‹</span>
-          <span class="compare-arrow compare-arrow-right">›</span>
-        </div>
-      </div>
-      <div class="body">
-        <p class="project-meta">Desenho x Digital</p>
-        <h3>${itemTitle}</h3>
-        <p>Clique para abrir em tela cheia e arrastar a linha de comparação.</p>
-      </div>
-    `;
-
-    featuredCarousel.appendChild(item);
-  });
+  renderFeaturedStatus("Preparando galeria dinâmica...", "loading");
 }
 
 function renderGallery() {
@@ -556,10 +1070,16 @@ function openCompareModal(itemData) {
   compareStage?.style.setProperty("--compare-ratio", "9 / 16");
   compareStage?.style.setProperty("--compare-ratio-value", "0.5625");
 
-  compareBaseImage.src = itemData.sketchImage;
-  compareOverlayImage.src = itemData.digitalImage;
-  compareBaseImage.alt = `${itemData.title} - versão desenhada`;
-  compareOverlayImage.alt = `${itemData.title} - versão digitalizada`;
+  applyImageCandidatesWithFallback(
+    compareBaseImage,
+    itemData.sketchCandidates || [itemData.sketchImage],
+    `${itemData.title} - versão desenhada`
+  );
+  applyImageCandidatesWithFallback(
+    compareOverlayImage,
+    itemData.digitalCandidates || [itemData.digitalImage],
+    `${itemData.title} - versão digitalizada`
+  );
 
   if (compareBaseImage.complete || compareOverlayImage.complete) {
     syncCompareStageWithImageSize();
@@ -594,11 +1114,17 @@ function setupCarouselControls() {
 
   nextBtn.addEventListener("click", () => {
     featuredCarousel.scrollBy({ left: getStep(), behavior: "smooth" });
+    requestAnimationFrame(loadMoreFeaturedItemsIfNeeded);
   });
 
   prevBtn.addEventListener("click", () => {
     featuredCarousel.scrollBy({ left: -getStep(), behavior: "smooth" });
+    requestAnimationFrame(loadMoreFeaturedItemsIfNeeded);
   });
+
+  featuredCarousel.addEventListener("scroll", () => {
+    loadMoreFeaturedItemsIfNeeded();
+  }, { passive: true });
 
   // Swipe mobile
   let startX = 0;
@@ -610,6 +1136,7 @@ function setupCarouselControls() {
     const delta = e.changedTouches[0].clientX - startX;
     if (delta < -40) featuredCarousel.scrollBy({ left: getStep(), behavior: "smooth" });
     if (delta > 40) featuredCarousel.scrollBy({ left: -getStep(), behavior: "smooth" });
+    requestAnimationFrame(loadMoreFeaturedItemsIfNeeded);
   }, { passive: true });
 }
 
@@ -1135,7 +1662,7 @@ function setupParticleBackground() {
   animationFrameId = requestAnimationFrame(animate);
 }
 
-function init() {
+async function init() {
   year.textContent = new Date().getFullYear();
   populateGitHubData();
 
@@ -1160,6 +1687,8 @@ function init() {
   setupRevealAnimation();
   setupActiveNavSection();
   setupParticleBackground();
+
+  await hydrateFeaturedCarouselFromImgBB();
 }
 
 init();
