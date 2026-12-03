@@ -79,151 +79,659 @@ const projects = [
   }
 ];
 
-let featuredCarouselItems = [];
-
-const FEATURED_ALBUM_URLS = {
-  sketch: "https://ibb.co/album/T1gJrP",
-  digital: "https://ibb.co/album/qNshYj"
-};
-const FEATURED_ALBUM_FETCHERS = [
-  (albumUrl) => albumUrl,
-  (albumUrl) => `https://r.jina.ai/http://${albumUrl.replace(/^https?:\/\//, "")}`
+const featuredCarouselItems = [
+  {
+    id: "reze",
+    sketch: "https://ik.imagekit.io/yancaue/Conceitual/Esbo%C3%A7o/Reze.png?updatedAt=1796122452180",
+    digital: "https://ik.imagekit.io/yancaue/Conceitual/Digitalizados/Reze.png?updatedAt=1796122556928",
+    title: "Reze"
+  },
+  {
+    id: "no-18",
+    sketch: "https://ik.imagekit.io/yancaue/Conceitual/Esbo%C3%A7o/No.18.png?updatedAt=1796122452184",
+    digital: "https://ik.imagekit.io/yancaue/Conceitual/Digitalizados/No.18.png?updatedAt=1796122556894",
+    title: "No.18"
+  },
+  {
+    id: "mikasa",
+    sketch: "https://ik.imagekit.io/yancaue/Conceitual/Esbo%C3%A7o/Mikasa.png?updatedAt=1796122452278",
+    digital: "https://ik.imagekit.io/yancaue/Conceitual/Digitalizados/Mikasa.png?updatedAt=1796122556601",
+    title: "Mikasa"
+  },
+  {
+    id: "mina-ashido",
+    sketch: "https://ik.imagekit.io/yancaue/Conceitual/Esbo%C3%A7o/Mina%20Ashido.png?updatedAt=1796122452199",
+    digital: "https://ik.imagekit.io/yancaue/Conceitual/Digitalizados/Mina%20Ashido.png?updatedAt=1796122555549",
+    title: "Mina Ashido"
+  },
+  {
+    id: "lucy-elfien",
+    sketch: "https://ik.imagekit.io/yancaue/Conceitual/Esbo%C3%A7o/Lucy%20Elfien.png?updatedAt=1796122452126",
+    digital: "https://ik.imagekit.io/yancaue/Conceitual/Digitalizados/Lucy%20Elfien.png?updatedAt=1796122555034",
+    title: "Lucy Elfien"
+  },
+  {
+    id: "nezuko",
+    sketch: "https://ik.imagekit.io/yancaue/Conceitual/Esbo%C3%A7o/Nezuko.png?updatedAt=1796122452141",
+    digital: "https://ik.imagekit.io/yancaue/Conceitual/Digitalizados/Nezuko.png?updatedAt=1796122556838",
+    title: "Nezuko"
+  },
+  {
+    id: "shinobu",
+    sketch: "https://ik.imagekit.io/yancaue/Conceitual/Esbo%C3%A7o/Shinobu.png?updatedAt=1796122452129",
+    digital: "https://ik.imagekit.io/yancaue/Conceitual/Digitalizados/Shinobu.png?updatedAt=1796122556723",
+    title: "Shinobu"
+  },
+  {
+    id: "konan",
+    sketch: "https://ik.imagekit.io/yancaue/Conceitual/Esbo%C3%A7o/Konan.png?updatedAt=1796122452220",
+    digital: "https://ik.imagekit.io/yancaue/Conceitual/Digitalizados/Konan.png?updatedAt=1796122554744",
+    title: "Konan"
+  },
+  {
+    id: "motoko",
+    sketch: "https://ik.imagekit.io/yancaue/Conceitual/Esbo%C3%A7o/Motoko.png?updatedAt=1796122452094",
+    digital: "https://ik.imagekit.io/yancaue/Conceitual/Digitalizados/Motoko.png?updatedAt=1796122556987",
+    title: "Motoko"
+  },
+  {
+    id: "tsunade",
+    sketch: "https://ik.imagekit.io/yancaue/Conceitual/Esbo%C3%A7o/Tsunade.png?updatedAt=1796122452076",
+    digital: "https://ik.imagekit.io/yancaue/Conceitual/Digitalizados/Tsunade.png?updatedAt=1796122556659",
+    title: "Tsunade"
+  },
+  {
+    id: "uraraka",
+    sketch: "https://ik.imagekit.io/yancaue/Conceitual/Esbo%C3%A7o/Uraraka.png?updatedAt=1796122452025",
+    digital: "https://ik.imagekit.io/yancaue/Conceitual/Digitalizados/Uraraka.png?updatedAt=1796122556654",
+    title: "Uraraka"
+  },
+  {
+    id: "velma",
+    sketch: "https://ik.imagekit.io/yancaue/Conceitual/Esbo%C3%A7o/Velma.png?updatedAt=1796122452010",
+    digital: "https://ik.imagekit.io/yancaue/Conceitual/Digitalizados/Velma.png?updatedAt=1796122556833",
+    title: "Velma"
+  },
+  {
+    id: "maomao",
+    sketch: "https://ik.imagekit.io/yancaue/Conceitual/Esbo%C3%A7o/MaoMao.png?updatedAt=1796122451356",
+    digital: "https://ik.imagekit.io/yancaue/Conceitual/Digitalizados/MaoMao.png?updatedAt=1796122556919",
+    title: "MaoMao"
+  },
+  {
+    id: "cheelai",
+    sketch: "https://ik.imagekit.io/yancaue/Conceitual/Esbo%C3%A7o/Cheelai.png?updatedAt=1796122451247",
+    digital: "https://ik.imagekit.io/yancaue/Conceitual/Digitalizados/Cheelai.png?updatedAt=1796122554120",
+    title: "Cheelai"
+  },
+  {
+    id: "karin-uzumaki",
+    sketch: "https://ik.imagekit.io/yancaue/Conceitual/Esbo%C3%A7o/Karin%20Uzumaki.png?updatedAt=1796122450648",
+    digital: "https://ik.imagekit.io/yancaue/Conceitual/Digitalizados/Karin%20Uzumaki.png?updatedAt=1796122555105",
+    title: "Karin Uzumaki"
+  },
+  {
+    id: "ashley",
+    sketch: "https://ik.imagekit.io/yancaue/Conceitual/Esbo%C3%A7o/Ashley.png?updatedAt=1796122448256",
+    digital: "https://ik.imagekit.io/yancaue/Conceitual/Digitalizados/Ashley.png?updatedAt=1796122554246",
+    title: "Ashley"
+  },
+  {
+    id: "emma-frost",
+    sketch: "https://ik.imagekit.io/yancaue/Conceitual/Esbo%C3%A7o/Emma%20Frost.png?updatedAt=1796122448241",
+    digital: "https://ik.imagekit.io/yancaue/Conceitual/Digitalizados/Emma%20Frost.png?updatedAt=1796122554793",
+    title: "Emma Frost"
+  },
+  {
+    id: "enfermeira-joy",
+    sketch: "https://ik.imagekit.io/yancaue/Conceitual/Esbo%C3%A7o/Enfermeira%20Joy.png?updatedAt=1796122447863",
+    digital: "https://ik.imagekit.io/yancaue/Conceitual/Digitalizados/Enfermeira%20Joy.png?updatedAt=1796122555712",
+    title: "Enfermeira Joy"
+  },
+  {
+    id: "himiko-toga",
+    sketch: "https://ik.imagekit.io/yancaue/Conceitual/Esbo%C3%A7o/Himiko%20Toga.png?updatedAt=1796122447545",
+    digital: "https://ik.imagekit.io/yancaue/Conceitual/Digitalizados/Himiko%20Toga.png?updatedAt=1796122554723",
+    title: "Himiko Toga"
+  },
+  {
+    id: "aqua",
+    sketch: "https://ik.imagekit.io/yancaue/Conceitual/Esbo%C3%A7o/Aqua.png?updatedAt=1796122447348",
+    digital: "https://ik.imagekit.io/yancaue/Conceitual/Digitalizados/Aqua.png?updatedAt=1796122553971",
+    title: "Aqua"
+  }
 ];
-const FEATURED_ALBUM_FETCH_TIMEOUT_MS = 7000;
-const FEATURED_ALBUM_MIN_MATCHES = 1;
-const FEATURED_ALBUM_SORT_ASC = true;
-const FEATURED_ALBUM_SORT_QUERIES = ["sort=date_asc", "", "sort=name_asc"];
-const FEATURED_ALBUM_CACHE_TTL_MS = 10 * 60 * 1000;
-const FEATURED_COMPARE_LABEL = "Desenho x Realismo";
-const FEATURED_STATUS_MESSAGES = {
-  loading: "Carregando comparações dos álbuns...",
-  notFound: "Não foi possível ler os álbuns informados.",
-  noPairs: "Não encontrei pares por número entre os álbuns de desenho e realismo.",
-  failed: "Não foi possível carregar os álbuns agora. Tente novamente em instantes."
-};
-const FEATURED_BATCH_SIZE = 4;
-const IMAGE_PLACEHOLDER =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='18'%3E%3Crect width='100%25' height='100%25' fill='%23090909'/%3E%3C/svg%3E";
-const featuredCarouselState = {
-  renderedCount: 0,
-  lazyObserver: null,
-  lastItemObserver: null
-};
-const featuredAlbumCache = new Map();
+
+const socialMediaGalleryItems = [
+  {
+    title: "Milkshake de Mirtilo — Purple Mood",
+    image: "https://ik.imagekit.io/yancaue/Social%20Medial/Milkshake%20de%20Mirtilo%20Purple%20Mood.png?updatedAt=1796223976914",
+    caption: "Uma composição cremosa que combina sabor, cor e uma atmosfera marcante."
+  },
+  {
+    title: "Tên Hype Motion — Mova Diferente",
+    image: "https://ik.imagekit.io/yancaue/Social%20Medial/T%C3%AAn%20Hype%20Motion_%20Mova%20Diferente.png?updatedAt=1796223976895",
+    caption: "Energia e movimento em uma campanha criada para destacar a identidade da marca."
+  },
+  {
+    title: "Arquitetura Monolith ao Entardecer",
+    image: "https://ik.imagekit.io/yancaue/Social%20Medial/Arquitetura%20Monolith%20ao%20Entardecer.png?updatedAt=1796223976921",
+    caption: "Luz e arquitetura se encontram em uma peça de atmosfera sofisticada."
+  },
+  {
+    title: "VOLT Racing — Silêncio, Potência, Domínio",
+    image: "https://ik.imagekit.io/yancaue/Social%20Medial/VOLT%20Racing_%20Sil%C3%AAncio,%20Pot%C3%AAncia,%20Dom%C3%ADnio.png?updatedAt=1796223976893",
+    caption: "Uma direção visual intensa para comunicar potência e precisão."
+  },
+  {
+    title: "Laranja Energética Refrescante em Splash",
+    image: "https://ik.imagekit.io/yancaue/Social%20Medial/Laranja%20Energ%C3%A9tica%20Refrescante%20em%20Splash.png?updatedAt=1796223976807",
+    caption: "Cor, frescor e energia reunidos em uma composição dinâmica."
+  },
+  {
+    title: "Explosão de Sabor Vortex Burger",
+    image: "https://ik.imagekit.io/yancaue/Social%20Medial/Explos%C3%A3o%20de%20Sabor%20Vortex%20Burger.png?updatedAt=1796223976874",
+    caption: "Uma peça apetitosa que coloca o produto no centro da experiência."
+  },
+  {
+    title: "Pizza em Chamas com Queijo Derretido",
+    image: "https://ik.imagekit.io/yancaue/Social%20Medial/Pizza%20em%20Chamas%20com%20Queijo%20Derretido.png?updatedAt=1796223975821",
+    caption: "Texturas e calor visual para uma campanha cheia de sabor."
+  },
+  {
+    title: "Amor que Nutre — Cuidado Premium Pet",
+    image: "https://ik.imagekit.io/yancaue/Social%20Medial/Amor%20que%20nutre_%20cuidado%20premium%20pet.png?updatedAt=1796223975817",
+    caption: "Uma comunicação acolhedora que valoriza o cuidado com os pets."
+  },
+  {
+    title: "Pôster Luxuoso de Sérum Facial AURA",
+    image: "https://ik.imagekit.io/yancaue/Social%20Medial/P%C3%B4ster%20Luxuoso%20de%20S%C3%A9rum%20Facial%20AURA.png?updatedAt=1796223975768",
+    caption: "Estética premium para apresentar o produto com elegância."
+  },
+  {
+    title: "Experiência NAMI — Arte em Cada Peça",
+    image: "https://ik.imagekit.io/yancaue/Social%20Medial/Experi%C3%AAncia%20NAMI_%20Arte%20em%20Cada%20Pe%C3%A7a.png?updatedAt=1796223975704",
+    caption: "Uma narrativa visual que transforma cada peça em parte da experiência."
+  },
+  {
+    title: "Elegância em Cada Detalhe",
+    image: "https://ik.imagekit.io/yancaue/Social%20Medial/Eleg%C3%A2ncia%20em%20Cada%20Detalhe.png?updatedAt=1796223975592",
+    caption: "Composição refinada com foco nos detalhes e na sofisticação."
+  },
+  {
+    title: "Pixel Arena — Level Up do Setup",
+    image: "https://ik.imagekit.io/yancaue/Social%20Medial/Pixel%20Arena_%20Level%20Up%20do%20Setup.png?updatedAt=1796223975217",
+    caption: "Uma linguagem gamer vibrante para destacar o setup."
+  },
+  {
+    title: "Chronos X — Domine Seu Tempo",
+    image: "https://ik.imagekit.io/yancaue/Social%20Medial/Chronos%20X_%20Domine%20Seu%20Tempo.png?updatedAt=1796223975160",
+    caption: "Design marcante para um produto que dita o ritmo."
+  },
+  {
+    title: "Fones NEXUS com Halo Neon",
+    image: "https://ik.imagekit.io/yancaue/Social%20Medial/Fones%20NEXUS%20com%20Halo%20Neon.png?updatedAt=1796223974499",
+    caption: "Luz neon e tecnologia em uma peça de impacto."
+  },
+  {
+    title: "Experiência Black Origin — Do Grão à Xícara",
+    image: "https://ik.imagekit.io/yancaue/Social%20Medial/Experi%C3%AAncia%20Black%20Origin_%20Do%20Gr%C3%A3o%20%C3%A0%20X%C3%ADcara.png?updatedAt=1796223974244",
+    caption: "Uma identidade visual que acompanha a jornada do café."
+  },
+  {
+    title: "Anúncio Luxuoso de Perfume Noir 09",
+    image: "https://ik.imagekit.io/yancaue/Social%20Medial/An%C3%BAncio%20Luxuoso%20de%20Perfume%20Noir%2009.png?updatedAt=1796223972621",
+    caption: "Uma apresentação elegante para uma fragrância de presença."
+  }
+];
 
 const photographyGalleryItems = [
   {
-    title: "Retrato Urbano",
-    image: "https://images.unsplash.com/photo-1511367461989-f85a21fda167?auto=format&fit=crop&w=1400&q=80"
+    title: "Morpheus Macau — Arquitetura Futurista Noturna",
+    image: "https://ik.imagekit.io/yancaue/Fotografias/Morpheus%20Macau_%20Arquitetura%20Futurista%20Noturna.png?updatedAt=1796224215154",
+    caption: "Linhas esculturais e luzes noturnas destacam a arquitetura de Macau."
   },
   {
-    title: "Luz Neon",
-    image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1400&q=80"
+    title: "Horizonte Iluminado de Haeundae",
+    image: "https://ik.imagekit.io/yancaue/Fotografias/Horizonte%20Iluminado%20de%20Haeundae.png?updatedAt=1796224215086",
+    caption: "Um horizonte costeiro iluminado que une cidade e mar."
   },
   {
-    title: "Arquitetura Moderna",
-    image: "https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1400&q=80"
+    title: "Jardins Futuristas sob o Céu de Singapura",
+    image: "https://ik.imagekit.io/yancaue/Fotografias/Jardins%20Futuristas%20sob%20o%20C%C3%A9u%20de%20Singapura.png?updatedAt=1796224215193",
+    caption: "Natureza e arquitetura futurista formam uma paisagem urbana singular."
   },
   {
-    title: "Cidade à Noite",
-    image: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1400&q=80"
+    title: "Travessia Neon em Shibuya à Noite",
+    image: "https://ik.imagekit.io/yancaue/Fotografias/Travessia%20Neon%20em%20Shibuya%20%C3%A0%20Noite.png?updatedAt=1796224215037",
+    caption: "O movimento de Shibuya ganha vida entre luzes e reflexos noturnos."
   },
   {
-    title: "Texturas e Sombra",
-    image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1400&q=80"
+    title: "Torres Futuristas à Beira-Mar",
+    image: "https://ik.imagekit.io/yancaue/Fotografias/Torres%20Futuristas%20%C3%A0%20Beira-Mar.png?updatedAt=1796224214967",
+    caption: "Torres contemporâneas emolduradas pela paisagem costeira."
   },
   {
-    title: "Cena Minimalista",
-    image: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1400&q=80"
+    title: "Horizonte de Hong Kong ao Entardecer",
+    image: "https://ik.imagekit.io/yancaue/Fotografias/Horizonte%20de%20Hong%20Kong%20ao%20Entardecer.png?updatedAt=1796224214948",
+    caption: "A silhueta de Hong Kong recebe os tons quentes do entardecer."
   },
   {
-    title: "Atmosfera Noturna",
-    image: "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1400&q=80"
+    title: "Taipei Noturna sob Luzes Neon",
+    image: "https://ik.imagekit.io/yancaue/Fotografias/Taipei%20noturna%20sob%20luzes%20neon.png?updatedAt=1796224214922",
+    caption: "Uma paisagem urbana vibrante sob o brilho dos letreiros neon."
   },
   {
-    title: "Foco em Detalhes",
-    image: "https://images.unsplash.com/photo-1482192596544-9eb780fc7f66?auto=format&fit=crop&w=1400&q=80"
+    title: "Praça Futurista entre Arranha-céus Iluminados",
+    image: "https://ik.imagekit.io/yancaue/Fotografias/Pra%C3%A7a%20Futurista%20entre%20Arranha-c%C3%A9us%20Iluminados.png?updatedAt=1796224214915",
+    caption: "Uma praça monumental cercada por edifícios de luz e formas modernas."
+  },
+  {
+    title: "Horizonte Neon de Xangai",
+    image: "https://ik.imagekit.io/yancaue/Fotografias/Horizonte%20Neon%20de%20Xangai.png?updatedAt=1796224214922",
+    caption: "O horizonte de Xangai em uma composição de cores e luzes intensas."
+  },
+  {
+    title: "Museu Geométrico sob a Luz Solar",
+    image: "https://ik.imagekit.io/yancaue/Fotografias/Museu%20Geom%C3%A9trico%20Sob%20a%20Luz%20Solar.png?updatedAt=1796224214871",
+    caption: "Formas geométricas e luz natural revelam a arquitetura do museu."
+  },
+  {
+    title: "Passeio Noturno à Beira-Mar em Odaiba",
+    image: "https://ik.imagekit.io/yancaue/Fotografias/Passeio%20Noturno%20%C3%A0%20Beira-Mar%20em%20Odaiba.png?updatedAt=1796224214895",
+    caption: "Uma caminhada noturna acompanhada pelas luzes da baía de Odaiba."
+  },
+  {
+    title: "Museu do Futuro ao Entardecer em Dubai",
+    image: "https://ik.imagekit.io/yancaue/Fotografias/Museu%20do%20Futuro%20ao%20Entardecer%20em%20Dubai.png?updatedAt=1796224214772",
+    caption: "A arquitetura icônica do museu emoldurada pela luz do entardecer."
+  },
+  {
+    title: "Complexo Futurista Galaxy SOHO ao Entardecer",
+    image: "https://ik.imagekit.io/yancaue/Fotografias/Complexo%20futurista%20Galaxy%20SOHO%20ao%20entardecer.png?updatedAt=1796224214705",
+    caption: "Curvas contínuas e volumes futuristas sob a luz dourada."
+  },
+  {
+    title: "Praça Futurista ao Entardecer",
+    image: "https://ik.imagekit.io/yancaue/Fotografias/Pra%C3%A7a%20Futurista%20ao%20Entardecer.png?updatedAt=1796224214688",
+    caption: "Uma praça urbana banhada pela luz suave do fim de tarde."
+  },
+  {
+    title: "Distrito Financeiro sob Luzes e Reflexos",
+    image: "https://ik.imagekit.io/yancaue/Fotografias/Distrito%20Financeiro%20Sob%20Luzes%20e%20Reflexos.png?updatedAt=1796224214384",
+    caption: "Reflexos e fachadas iluminadas compõem a cena do distrito financeiro."
+  },
+  {
+    title: "Horizonte de Hong Kong ao Entardecer (1)",
+    image: "https://ik.imagekit.io/yancaue/Fotografias/Horizonte%20de%20Hong%20Kong%20ao%20Entardecer%20(1).png?updatedAt=1796224214216",
+    caption: "Uma segunda vista do horizonte de Hong Kong em luz de fim de tarde."
+  },
+  {
+    title: "Arranha-céus Futuristas sobre o Rio Luminous",
+    image: "https://ik.imagekit.io/yancaue/Fotografias/Arranha-c%C3%A9us%20futuristas%20sobre%20o%20rio%20luminous.png?updatedAt=1796224212670",
+    caption: "Arranha-céus futuristas se refletem nas águas do rio."
   }
 ];
 
 const fashionDesignGalleryItems = [
   {
-    title: "Editorial Futurista",
-    image: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=1400&q=80"
+    title: "Retrato Glamouroso entre Flores Lilás",
+    image: "https://ik.imagekit.io/yancaue/Moda/Retrato%20Glamouroso%20entre%20Flores%20Lil%C3%A1s.png?updatedAt=1796236188122",
+    caption: "Um retrato elegante emoldurado por flores em tons suaves de lilás."
   },
   {
-    title: "Coleção Neon",
-    image: "https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1400&q=80"
+    title: "Retrato Dourado em Vestido de Crochê",
+    image: "https://ik.imagekit.io/yancaue/Moda/Retrato%20dourado%20em%20vestido%20de%20croch%C3%AA.png?updatedAt=1796235223066",
+    caption: "Textura artesanal e luz dourada em uma composição sofisticada."
   },
   {
-    title: "Streetwear Premium",
-    image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1400&q=80"
+    title: "Editorial Urbano em Jeans Vintage",
+    image: "https://ik.imagekit.io/yancaue/Moda/Editorial%20urbano%20em%20jeans%20vintage.png?updatedAt=1796235222263",
+    caption: "Uma leitura contemporânea do jeans com atitude urbana e vintage."
   },
   {
-    title: "Silhueta Minimal",
-    image: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1400&q=80"
+    title: "Retrato Futurista em Cromo Prateado",
+    image: "https://ik.imagekit.io/yancaue/Moda/Retrato%20Futurista%20em%20Cromo%20Prateado.png?updatedAt=1796235221600",
+    caption: "Brilho metálico e styling futurista em uma imagem de alto impacto."
   },
   {
-    title: "Passarela Urbana",
-    image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1400&q=80"
+    title: "Retrato Cyberpunk sob Luz Neon em Tóquio",
+    image: "https://ik.imagekit.io/yancaue/Moda/Retrato%20Cyberpunk%20Sob%20Luz%20Neon%20em%20T%C3%B3quio.png?updatedAt=1796235220136",
+    caption: "Moda e estética cyberpunk em uma cena urbana iluminada por neon."
   },
   {
-    title: "Moodboard de Luxo",
-    image: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1400&q=80"
+    title: "Ciberpunk Neon nas Ruas de Tóquio",
+    image: "https://ik.imagekit.io/yancaue/Moda/Ciberpunk%20Neon%20nas%20Ruas%20de%20T%C3%B3quio.png?updatedAt=1796235219992",
+    caption: "Uma atmosfera noturna vibrante com referências futuristas de Tóquio."
+  },
+  {
+    title: "Elegância Floral à Beira-Mar",
+    image: "https://ik.imagekit.io/yancaue/Moda/Eleg%C3%A2ncia%20Floral%20%C3%A0%20Beira-Mar.png?updatedAt=1796235211270",
+    caption: "Estampa floral e cenário costeiro em uma composição leve e elegante."
+  },
+  {
+    title: "Retrato Editorial em Tons Terrosos Elegantes",
+    image: "https://ik.imagekit.io/yancaue/Moda/Retrato%20editorial%20em%20tons%20terrosos%20elegantes.png?updatedAt=1796235203268",
+    caption: "Tons terrosos criam uma paleta sofisticada para este retrato editorial."
+  },
+  {
+    title: "Retrato Editorial em Tons de Vinho",
+    image: "https://ik.imagekit.io/yancaue/Moda/Retrato%20Editorial%20em%20Tons%20de%20Vinho.png?updatedAt=1796235200693",
+    caption: "Uma paleta profunda de vinho dá presença e elegância ao editorial."
+  },
+  {
+    title: "Editorial Neon com Bolsa Magenta",
+    image: "https://ik.imagekit.io/yancaue/Moda/Editorial%20Neon%20com%20Bolsa%20Magenta.png?updatedAt=1796235200710",
+    caption: "Acessório magenta e iluminação neon conduzem o destaque visual."
+  },
+  {
+    title: "Elegância Mediterrânea em Tons Neutros",
+    image: "https://ik.imagekit.io/yancaue/Moda/Eleg%C3%A2ncia%20Mediterr%C3%A2nea%20em%20Tons%20Neutros.png?updatedAt=1796235199923",
+    caption: "Tons neutros e referências mediterrâneas em um visual atemporal."
+  },
+  {
+    title: "Retrato Editorial em Tons Terrosos",
+    image: "https://ik.imagekit.io/yancaue/Moda/Retrato%20editorial%20em%20tons%20terrosos.png?updatedAt=1796235193346",
+    caption: "Uma composição editorial de tons naturais e contrastes sutis."
+  },
+  {
+    title: "Editorial Vogue em Mansão Europeia",
+    image: "https://ik.imagekit.io/yancaue/Moda/Editorial%20Vogue%20em%20Mans%C3%A3o%20Europeia.png?updatedAt=1796235182121",
+    caption: "Uma ambientação clássica dá ao editorial uma atmosfera luxuosa."
+  },
+  {
+    title: "Estilo Atlético em Azul Vibrante",
+    image: "https://ik.imagekit.io/yancaue/Moda/Estilo%20atl%C3%A9tico%20em%20azul%20vibrante.png?updatedAt=1796235181022",
+    caption: "Azul vibrante e energia esportiva em uma proposta contemporânea."
+  },
+  {
+    title: "Retrato Fashion em Arquitetura Clássica",
+    image: "https://ik.imagekit.io/yancaue/Moda/Retrato%20fashion%20em%20arquitetura%20cl%C3%A1ssica.png?updatedAt=1796235179105",
+    caption: "Moda e arquitetura clássica se encontram em uma composição refinada."
+  },
+  {
+    title: "Retrato Fashion em Teal com Atitude",
+    image: "https://ik.imagekit.io/yancaue/Moda/Retrato%20Fashion%20em%20Teal%20com%20Atitude.png?updatedAt=1796235171926",
+    caption: "Tons teal e pose marcante definem a personalidade deste retrato."
+  },
+  {
+    title: "Glamour Escultural em Vermelho Profundo",
+    image: "https://ik.imagekit.io/yancaue/Moda/Glamour%20Escultural%20em%20Vermelho%20Profundo.png?updatedAt=1796235131467",
+    caption: "Silhueta escultural e vermelho intenso em uma produção dramática."
+  },
+  {
+    title: "Editorial Fashion em Rosa Vibrante",
+    image: "https://ik.imagekit.io/yancaue/Moda/Editorial%20fashion%20em%20rosa%20vibrante.png?updatedAt=1796235107200",
+    caption: "Uma paleta rosa vibrante para um editorial cheio de expressão."
   }
 ];
 
 const printsGalleryItems = [
   {
-    title: "Estampa Geométrica",
-    image: "https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&w=1400&q=80"
+    title: "Pôster Técnico de Jersey Blue Lock",
+    image: "https://ik.imagekit.io/yancaue/Designes/P%C3%B4ster%20T%C3%A9cnico%20de%20Jersey%20Blue%20Lock.png?updatedAt=1796237300798",
+    caption: "Uma proposta esportiva com apresentação técnica inspirada em Blue Lock."
   },
   {
-    title: "Textura Floral",
-    image: "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1400&q=80"
+    title: "Jersey Jujutsu Kaisen — Frente, Costas e Modelagem Técnica",
+    image: "https://ik.imagekit.io/yancaue/Designes/Jersey%20Jujutsu%20Kaisen_%20Frente,%20Costas%20e%20Modelagem%20T%C3%A9cnica.png?updatedAt=1796237296674",
+    caption: "Ficha visual da jersey com vistas completas e detalhes de modelagem."
   },
   {
-    title: "Padrão Abstrato",
-    image: "https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=1400&q=80"
+    title: "Jersey One Piece e Molde de Costura",
+    image: "https://ik.imagekit.io/yancaue/Designes/Jersey%20One%20Piece%20e%20Molde%20de%20Costura.png?updatedAt=1796237149073",
+    caption: "Design de jersey acompanhado pela visualização do molde de costura."
   },
   {
-    title: "Composição Orgânica",
-    image: "https://images.unsplash.com/photo-1504274066651-8d31a536b11a?auto=format&fit=crop&w=1400&q=80"
+    title: "Camisa Cósmica dos Cavaleiros do Zodíaco",
+    image: "https://ik.imagekit.io/yancaue/Designes/Camisa%20C%C3%B3smica%20dos%20Cavaleiros%20do%20Zod%C3%ADaco.png?updatedAt=1796237148331",
+    caption: "Uma composição cósmica que traduz o universo dos Cavaleiros do Zodíaco."
   },
   {
-    title: "Grafismo Vibrante",
-    image: "https://images.unsplash.com/photo-1567095761054-7a02e69e5c43?auto=format&fit=crop&w=1400&q=80"
+    title: "Jersey Tokyo Revengers — Noite Neon em Tóquio",
+    image: "https://ik.imagekit.io/yancaue/Designes/Jersey%20Tokyo%20Revengers_%20Noite%20Neon%20em%20T%C3%B3quio.png?updatedAt=1796237147912",
+    caption: "Referências urbanas e luzes neon dão ritmo à peça."
   },
   {
-    title: "Estilo Têxtil",
-    image: "https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=1400&q=80"
+    title: "Pôster Técnico de Camisa Black Clover",
+    image: "https://ik.imagekit.io/yancaue/Designes/Poster%20T%C3%A9cnico%20de%20Camisa%20Black%20Clover.png?updatedAt=1796237145077",
+    caption: "Apresentação técnica de uma camisa inspirada no universo de Black Clover."
+  },
+  {
+    title: "Mockup Técnico Attack on Titan — Levi e Tropa de Exploração",
+    image: "https://ik.imagekit.io/yancaue/Designes/Mockup%20t%C3%A9cnico%20Attack%20on%20Titan_%20Levi%20e%20Tropa%20de%20Explora%C3%A7%C3%A3o.png?updatedAt=1796237144872",
+    caption: "Mockup detalhado com referências à Tropa de Exploração."
+  },
+  {
+    title: "Pôster Técnico de Camisa Dragon Ball",
+    image: "https://ik.imagekit.io/yancaue/Designes/Poster%20T%C3%A9cnico%20de%20Camisa%20Dragon%20Ball.png?updatedAt=1796237143625",
+    caption: "Uma proposta de camisa com identidade visual inspirada em Dragon Ball."
+  },
+  {
+    title: "Pôster Técnico de Camisa Hunter × Hunter",
+    image: "https://ik.imagekit.io/yancaue/Designes/P%C3%B4ster%20T%C3%A9cnico%20de%20Camisa%20Hunter%20%C3%97%20Hunter.png?updatedAt=1796237140563",
+    caption: "Detalhes da peça organizados em um pôster técnico temático."
+  },
+  {
+    title: "Pôster Técnico de Camisa Sailor Moon",
+    image: "https://ik.imagekit.io/yancaue/Designes/P%C3%B4ster%20T%C3%A9cnico%20de%20Camisa%20Sailor%20Moon.png?updatedAt=1796237139332",
+    caption: "Uma leitura fashion de Sailor Moon em formato de apresentação técnica."
+  },
+  {
+    title: "Pôster Técnico de Camisa One Punch Man",
+    image: "https://ik.imagekit.io/yancaue/Designes/P%C3%B4ster%20T%C3%A9cnico%20de%20Camisa%20One%20Punch%20Man.png?updatedAt=1796237137514",
+    caption: "Arte e especificações da camisa reunidas em uma composição dinâmica."
+  },
+  {
+    title: "Mockup Técnico da Camisa UA — Heróis em Ação",
+    image: "https://ik.imagekit.io/yancaue/Designes/Mockup%20t%C3%A9cnico%20da%20camisa%20UA_%20Her%C3%B3is%20em%20a%C3%A7%C3%A3o.png?updatedAt=1796237135533",
+    caption: "Uma proposta de uniforme inspirada nos heróis da U.A."
+  },
+  {
+    title: "Kit Técnico Chainsaw Man — Camisa de Futebol Anime",
+    image: "https://ik.imagekit.io/yancaue/Designes/Kit%20T%C3%A9cnico%20Chainsaw%20Man_%20Camisa%20de%20Futebol%20Anime.png?updatedAt=1796237135367",
+    caption: "Uma fusão de linguagem esportiva e referências de Chainsaw Man."
+  },
+  {
+    title: "Camisas Naruto em Konoha",
+    image: "https://ik.imagekit.io/yancaue/Designes/Camisas%20Naruto%20em%20Konoha.png?updatedAt=1796237129143",
+    caption: "Uma coleção de camisas inspirada no universo de Konoha."
+  },
+  {
+    title: "Pôster Demon Slayer com Uniformes Japoneses",
+    image: "https://ik.imagekit.io/yancaue/Designes/P%C3%B4ster%20Demon%20Slayer%20com%20Uniformes%20Japoneses.png?updatedAt=1796237122187",
+    caption: "Uniformes e referências japonesas em uma composição temática."
+  },
+  {
+    title: "Kit Spy × Family — Dossiê Secreto",
+    image: "https://ik.imagekit.io/yancaue/Designes/Kit%20Spy%20%C3%97%20Family_%20Dossi%C3%AA%20Secreto.png?updatedAt=1796237120580",
+    caption: "Uma apresentação de kit com clima de arquivo secreto."
+  },
+  {
+    title: "Pôster Técnico de Jersey Bleach",
+    image: "https://ik.imagekit.io/yancaue/Designes/P%C3%B4ster%20T%C3%A9cnico%20de%20Jersey%20Bleach.png?updatedAt=1796237119086",
+    caption: "Uma jersey temática apresentada com seus detalhes técnicos."
+  },
+  {
+    title: "Pôster Técnico do Jersey EVA-01 Neon",
+    image: "https://ik.imagekit.io/yancaue/Designes/P%C3%B4ster%20T%C3%A9cnico%20do%20Jersey%20EVA-01%20Neon.png?updatedAt=1796237112357",
+    caption: "Contraste neon e referências de EVA-01 em uma peça esportiva."
+  },
+  {
+    title: "Camisa One Piece — Modelo Técnico do Luffy",
+    image: "https://ik.imagekit.io/yancaue/Designes/Camisa%20One%20Piece_%20Modelo%20T%C3%A9cnico%20do%20Luffy.png?updatedAt=1796237094959",
+    caption: "Modelo técnico de camisa inspirado no capitão dos Chapéus de Palha."
+  },
+  {
+    title: "Mockup Técnico de Camisa Death Note",
+    image: "https://ik.imagekit.io/yancaue/Designes/Mockup%20T%C3%A9cnico%20de%20Camisa%20Death%20Note.png?updatedAt=1796237094228",
+    caption: "Uma proposta de camisa com visual inspirado em Death Note."
   }
 ];
 
 const brandIdentityGalleryItems = [
   {
-    title: "Sistema de Marca Premium",
-    image: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1400&q=80"
+    title: "Identidade Visual IRONCLAD — Engenharia em Alta Performance",
+    image: "https://ik.imagekit.io/yancaue/Branding/Identidade%20Visual%20IRONCLAD_%20Engenharia%20em%20Alta%20Performance.png?updatedAt=1796241156741",
+    caption: "Uma identidade sólida que comunica engenharia, força e desempenho."
   },
   {
-    title: "Manual de Identidade",
-    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=80"
+    title: "Apresentação de Marca Riviera Beachwear",
+    image: "https://ik.imagekit.io/yancaue/Branding/Apresenta%C3%A7%C3%A3o%20de%20Marca%20Riviera%20Beachwear.png?updatedAt=1796241156727",
+    caption: "Uma apresentação visual leve e elegante para uma marca de beachwear."
   },
   {
-    title: "Direção de Arte",
-    image: "https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=1400&q=80"
+    title: "Moodboard Terra Nobre — Sabores Artesanais",
+    image: "https://ik.imagekit.io/yancaue/Branding/Moodboard%20Terra%20Nobre_%20Sabores%20Artesanais.png?updatedAt=1796241156480",
+    caption: "Referências e texturas que traduzem o caráter artesanal da marca."
   },
   {
-    title: "Aplicações de Logotipo",
-    image: "https://images.unsplash.com/photo-1609921212029-bb5a28e60960?auto=format&fit=crop&w=1400&q=80"
+    title: "Painel de Identidade Solara Resort",
+    image: "https://ik.imagekit.io/yancaue/Branding/Painel%20de%20Identidade%20Solara%20Resort.png?updatedAt=1796241156501",
+    caption: "Uma direção visual solar e acolhedora para a experiência do resort."
   },
   {
-    title: "Paleta e Tipografia",
-    image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1400&q=80"
+    title: "Identidade Visual PAW HOUSE — Pet Lifestyle",
+    image: "https://ik.imagekit.io/yancaue/Branding/Identidade%20Visual%20PAW%20HOUSE%20Pet%20Lifestyle.png?updatedAt=1796241156502",
+    caption: "Uma identidade amigável e contemporânea para o universo pet."
   },
   {
-    title: "Brand Kit Criativo",
-    image: "https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=1400&q=80"
+    title: "Identidade Urbana KAIRO em Tóquio Noturna",
+    image: "https://ik.imagekit.io/yancaue/Branding/Identidade%20Urbana%20KAIRO%20em%20T%C3%B3quio%20Nocturna.png?updatedAt=1796241156571",
+    caption: "Uma linguagem urbana inspirada na energia noturna de Tóquio."
+  },
+  {
+    title: "Apresentação de Marca MOKKA Café Especial",
+    image: "https://ik.imagekit.io/yancaue/Branding/Apresenta%C3%A7%C3%A3o%20de%20Marca%20MOKKA%20Caf%C3%A9%20Especial%E6%8A%95%E6%B3%A8%E5%B9%B3%E5%8F%B0.png?updatedAt=1796241156417",
+    caption: "Uma apresentação de marca que celebra a experiência do café especial."
+  },
+  {
+    title: "Branding Botânico BOTANIKA",
+    image: "https://ik.imagekit.io/yancaue/Branding/Branding%20Bot%C3%A2nico%20BOTANIKA.png?updatedAt=1796241156556",
+    caption: "Elementos botânicos dão forma a uma identidade natural e expressiva."
+  },
+  {
+    title: "Painel de Marca CRUNCH — Snacks Saudáveis",
+    image: "https://ik.imagekit.io/yancaue/Branding/Painel%20de%20Marca%20CRUNCH_%20Snacks%20Saud%C3%A1veis.png?updatedAt=1796241156472",
+    caption: "Uma direção visual fresca e dinâmica para snacks saudáveis."
+  },
+  {
+    title: "Moodboard de Identidade Visual MONO",
+    image: "https://ik.imagekit.io/yancaue/Branding/Moodboard%20de%20Identidade%20Visual%20MONO.png?updatedAt=1796241156347",
+    caption: "Formas e referências minimalistas organizam o universo visual MONO."
+  },
+  {
+    title: "Identidade AUREON — Arquitetura e Interiores",
+    image: "https://ik.imagekit.io/yancaue/Branding/Identidade%20AUREON_%20Arquitetura%20e%20Interiores.png?updatedAt=1796241156320",
+    caption: "Uma identidade refinada para uma marca de arquitetura e interiores."
+  },
+  {
+    title: "Identidade Neon do Universo Orbit",
+    image: "https://ik.imagekit.io/yancaue/Branding/Identidade%20Neon%20do%20Universo%20Orbit.png?updatedAt=1796241156145",
+    caption: "Luz e referências espaciais compõem a personalidade de Orbit."
+  },
+  {
+    title: "Identidade Neon da Nexus",
+    image: "https://ik.imagekit.io/yancaue/Branding/Identidade%20Neon%20da%20Nexus.png?updatedAt=1796241156091",
+    caption: "Uma identidade digital de alto contraste para a marca Nexus."
+  },
+  {
+    title: "Identidade Visual Vértice Financial Advisory",
+    image: "https://ik.imagekit.io/yancaue/Branding/Identidade%20Visual%20V%C3%A9rtice%20Financial%20Advisory.png?updatedAt=1796241156065",
+    caption: "Sofisticação e clareza visual para uma consultoria financeira."
+  },
+  {
+    title: "Identidade Luxuosa ASTRA Fine Jewelry",
+    image: "https://ik.imagekit.io/yancaue/Branding/Identidade%20Luxuosa%20ASTRA%20Fine%20Jewelry.png?updatedAt=1796241156168",
+    caption: "Uma direção elegante que valoriza o brilho e a exclusividade da joalheria."
+  }
+];
+
+const vectorizationGalleryItems = [
+  {
+    title: "Infográfico Neon: Do Pixel ao Vetor",
+    image: "https://ik.imagekit.io/yancaue/Vetoriza%C3%A7%C3%A3o/Infogr%C3%A1fico%20Neon%20de%20Pixel%20a%20Vetor.png",
+    caption: "Infográfico sobre vetorização com uma estética neon."
+  },
+  {
+    title: "Infográfico Profissional: Pixel para Vetor",
+    image: "https://ik.imagekit.io/yancaue/Vetoriza%C3%A7%C3%A3o/Infogr%C3%A1fico%20Profissional_%20Pixel%20para%20Vetor.png",
+    caption: "Uma apresentação visual do processo de pixel para vetor."
+  },
+  {
+    title: "Do Pixel ao Vetor: Processo Profissional",
+    image: "https://ik.imagekit.io/yancaue/Vetoriza%C3%A7%C3%A3o/Do%20Pixel%20ao%20Vetor_%20Processo%20Profissional.png",
+    caption: "Etapas do processo profissional de vetorização."
+  },
+  {
+    title: "Pixel para Vetor: Vetorização Profissional",
+    image: "https://ik.imagekit.io/yancaue/Vetoriza%C3%A7%C3%A3o/Pixel%20para%20Vetor_%20Vetoriza%C3%A7%C3%A3o%20Profissional.png",
+    caption: "Estudo visual de vetorização profissional."
+  },
+  {
+    title: "Anime: Infográfico Neon Pixel para Vetor",
+    image: "https://ik.imagekit.io/yancaue/Vetoriza%C3%A7%C3%A3o/Infogr%C3%A1fico%20Neon_%20Pixel%20para%20Vetor%20Anime.png",
+    caption: "Vetorização apresentada em uma composição neon inspirada em anime."
+  },
+  {
+    title: "Angewomon: Infográfico Neon Pixel para Vetor",
+    image: "https://ik.imagekit.io/yancaue/Vetoriza%C3%A7%C3%A3o/Infogr%C3%A1fico%20Neon_%20Pixel%20para%20Vetor%20da%20Angewomon.png",
+    caption: "Estudo de vetorização de Angewomon em estilo neon."
+  },
+  {
+    title: "Pixel to Vector: Vetorização Profissional",
+    image: "https://ik.imagekit.io/yancaue/Vetoriza%C3%A7%C3%A3o/Vetoriza%C3%A7%C3%A3o%20Profissional_%20Pixel%20to%20Vector.png",
+    caption: "Apresentação do processo de pixel to vector."
+  },
+  {
+    title: "Infográfico Pixel para Vetor em Ouro",
+    image: "https://ik.imagekit.io/yancaue/Vetoriza%C3%A7%C3%A3o/Infogr%C3%A1fico%20Pixel%20para%20Vetor%20em%20Ouro.png",
+    caption: "Infográfico de vetorização com acabamento visual dourado."
+  },
+  {
+    title: "Pixel para Vetor: Precisão Profissional (2)",
+    image: "https://ik.imagekit.io/yancaue/Vetoriza%C3%A7%C3%A3o/Pixel%20para%20vetor_%20precis%C3%A3o%20profissional%20(2).png",
+    caption: "Estudo de precisão no processo de vetorização."
+  },
+  {
+    title: "Evangelion: Pixel to Vector",
+    image: "https://ik.imagekit.io/yancaue/Vetoriza%C3%A7%C3%A3o/Pixel%20to%20Vector_%20Evangelion%20Neon%20Infogr%C3%A1fico.png",
+    caption: "Infográfico de vetorização inspirado em Evangelion."
+  },
+  {
+    title: "Pixel to Vector: Vetorização Neon Profissional",
+    image: "https://ik.imagekit.io/yancaue/Vetoriza%C3%A7%C3%A3o/Pixel%20to%20Vector_%20Vetoriza%C3%A7%C3%A3o%20Neon%20Profissional.png",
+    caption: "Processo de vetorização em uma composição neon."
+  },
+  {
+    title: "Berserk: Infográfico Neon Pixel para Vetor",
+    image: "https://ik.imagekit.io/yancaue/Vetoriza%C3%A7%C3%A3o/Infogr%C3%A1fico%20Neon_%20Pixel%20para%20Vetor%20Berserk.png",
+    caption: "Estudo de vetorização inspirado em Berserk, com visual neon."
+  },
+  {
+    title: "Pixel para Vetor: Precisão Profissional (1)",
+    image: "https://ik.imagekit.io/yancaue/Vetoriza%C3%A7%C3%A3o/Pixel%20para%20vetor_%20precis%C3%A3o%20profissional%20(1).png",
+    caption: "Estudo de precisão no processo de vetorização."
+  },
+  {
+    title: "Infográfico de Vetorização Profissional",
+    image: "https://ik.imagekit.io/yancaue/Vetoriza%C3%A7%C3%A3o/Infogr%C3%A1fico%20de%20Vetoriza%C3%A7%C3%A3o%20Profissional.png",
+    caption: "Uma visão geral do processo de vetorização profissional."
+  },
+  {
+    title: "Infográfico Neon de Vetorização Mágica",
+    image: "https://ik.imagekit.io/yancaue/Vetoriza%C3%A7%C3%A3o/Infogr%C3%A1fico%20Neon%20de%20Vetoriza%C3%A7%C3%A3o%20M%C3%A1gica.png",
+    caption: "Infográfico de vetorização com uma direção visual mágica e neon."
+  },
+  {
+    title: "Reigen: Pixel para Vetor em Alta Precisão",
+    image: "https://ik.imagekit.io/yancaue/Vetoriza%C3%A7%C3%A3o/Pixel%20para%20Vetor_%20Reigen%20em%20Alta%20Precis%C3%A3o.png",
+    caption: "Estudo de vetorização inspirado no personagem Reigen."
+  },
+  {
+    title: "Vetorização Profissional: Pixel para Vector",
+    image: "https://ik.imagekit.io/yancaue/Vetoriza%C3%A7%C3%A3o/Vetoriza%C3%A7%C3%A3o%20Profissional_%20Pixel%20para%20Vector.png",
+    caption: "Apresentação do processo profissional de pixel para vetor."
   }
 ];
 
@@ -234,6 +742,7 @@ const photographyGrid = document.getElementById("photography-grid");
 const fashionGrid = document.getElementById("fashion-grid");
 const printsGrid = document.getElementById("prints-grid");
 const brandIdentityGrid = document.getElementById("brand-identity-grid");
+const vectorizationGrid = document.getElementById("vectorization-grid");
 const year = document.getElementById("year");
 const profileAvatar = document.getElementById("profile-avatar");
 const homePortrait = document.getElementById("home-portrait");
@@ -253,7 +762,6 @@ const lightboxClose = document.getElementById("lightbox-close");
 const compareModal = document.getElementById("compare-modal");
 const compareModalClose = document.getElementById("compare-modal-close");
 const compareStage = document.getElementById("compare-stage");
-const compareStageHandle = document.getElementById("compare-stage-handle");
 const compareBaseImage = document.getElementById("compare-base-image");
 const compareOverlayImage = document.getElementById("compare-overlay-image");
 const compareModalCaption = document.getElementById("compare-modal-caption");
@@ -267,572 +775,6 @@ const scrollProgress = document.getElementById("scroll-progress");
 const briefForm = document.getElementById("brief-form");
 
 const THEME_STORAGE_KEY = "portfolio-theme";
-
-const compareState = {
-  split: 50,
-  active: false
-};
-
-function extractNumberFromText(value) {
-  const matches = String(value || "").match(/\d+/g);
-  if (!matches || !matches.length) return null;
-  return String(Number.parseInt(matches[0], 10));
-}
-
-function scoreImageForOrder(image, orderId) {
-  const title = String(image?.title || "").trim().toLowerCase();
-  if (!title || !orderId) return 0;
-
-  const normalizedOrder = String(Number.parseInt(orderId, 10));
-  if (!normalizedOrder) return 0;
-
-  // Melhor caso: título exatamente igual ao número da comparação.
-  if (new RegExp(`^0*${normalizedOrder}$`).test(title)) {
-    return 4;
-  }
-
-  // Ex.: "83.png" ou "83.jpg".
-  if (new RegExp(`^0*${normalizedOrder}\\.(png|jpg|jpeg|webp|gif)$`).test(title)) {
-    return 3;
-  }
-
-  // Caso com sufixo (ex.: "83 (1)", "83-1").
-  if (new RegExp(`^0*${normalizedOrder}([\\s_-]|\\()`).test(title)) {
-    return 1;
-  }
-
-  if (new RegExp(`\\b0*${normalizedOrder}\\b`).test(title)) {
-    return 2;
-  }
-
-  return 0;
-}
-
-function pickPreferredImage(currentImage, nextImage, orderId) {
-  if (!currentImage) return nextImage;
-  if (!nextImage) return currentImage;
-
-  const currentScore = scoreImageForOrder(currentImage, orderId);
-  const nextScore = scoreImageForOrder(nextImage, orderId);
-
-  if (nextScore > currentScore) return nextImage;
-  if (currentScore > nextScore) return currentImage;
-
-  // Em empate, preferimos o título mais curto (tende a ser a versão principal).
-  return String(nextImage.title || "").length < String(currentImage.title || "").length
-    ? nextImage
-    : currentImage;
-}
-
-function buildOrderedCandidatesByNumber(images) {
-  const grouped = new Map();
-
-  images.forEach((image) => {
-    if (!image?.orderId || !image?.image) return;
-    const current = grouped.get(image.orderId) || [];
-    current.push(image);
-    grouped.set(image.orderId, current);
-  });
-
-  grouped.forEach((candidates, orderId) => {
-    candidates.sort((a, b) => {
-      const scoreDiff = scoreImageForOrder(b, orderId) - scoreImageForOrder(a, orderId);
-      if (scoreDiff !== 0) return scoreDiff;
-      return String(a.title || "").length - String(b.title || "").length;
-    });
-
-    const uniqueCandidates = [];
-    const seenUrls = new Set();
-    candidates.forEach((candidate) => {
-      if (seenUrls.has(candidate.image)) return;
-      seenUrls.add(candidate.image);
-      uniqueCandidates.push(candidate);
-    });
-
-    grouped.set(orderId, uniqueCandidates);
-  });
-
-  return grouped;
-}
-
-function applyImageCandidatesWithFallback(imgElement, candidates, altText) {
-  if (!imgElement) return;
-
-  const urls = Array.from(new Set((candidates || []).filter(Boolean)));
-
-  if (!urls.length) {
-    imgElement.alt = altText;
-    imgElement.src = IMAGE_PLACEHOLDER;
-    return;
-  }
-
-  let index = 0;
-  imgElement.alt = altText;
-  imgElement.onerror = () => {
-    index += 1;
-    if (index < urls.length) {
-      imgElement.src = urls[index];
-      return;
-    }
-
-    imgElement.onerror = null;
-    imgElement.src = IMAGE_PLACEHOLDER;
-  };
-
-  imgElement.src = urls[index];
-}
-
-async function fetchTextWithTimeout(url, timeoutMs = FEATURED_ALBUM_FETCH_TIMEOUT_MS) {
-  const controller = new AbortController();
-  const timeoutId = window.setTimeout(() => controller.abort(), timeoutMs);
-
-  try {
-    const response = await fetch(url, { signal: controller.signal });
-    if (!response.ok) return null;
-    return await response.text();
-  } catch {
-    return null;
-  } finally {
-    window.clearTimeout(timeoutId);
-  }
-}
-
-function parseAlbumItemsFromHtml(htmlText) {
-  if (!htmlText) return [];
-
-  const parser = new DOMParser();
-  const documentFragment = parser.parseFromString(htmlText, "text/html");
-  const dataItems = documentFragment.querySelectorAll(".list-item[data-object]");
-  const parsedItems = [];
-
-  dataItems.forEach((element) => {
-    const encodedPayload = element.getAttribute("data-object");
-    if (!encodedPayload) return;
-
-    let payload = null;
-    try {
-      payload = JSON.parse(decodeURIComponent(encodedPayload));
-    } catch {
-      try {
-        payload = JSON.parse(encodedPayload);
-      } catch {
-        payload = null;
-      }
-    }
-
-    if (!payload) return;
-
-    const imageUrl =
-      payload?.display_url ||
-      payload?.medium?.url ||
-      payload?.image?.url ||
-      payload?.url ||
-      payload?.thumb?.url;
-
-    if (!imageUrl) return;
-
-    const title = payload?.title || payload?.name || payload?.filename || element.getAttribute("data-title") || "Imagem";
-    const source = `${title} ${payload?.filename || ""} ${payload?.name || ""}`;
-
-    parsedItems.push({
-      title,
-      image: imageUrl,
-      orderId: extractNumberFromText(source)
-    });
-  });
-
-  if (parsedItems.length) {
-    return parsedItems;
-  }
-
-  // Fallback para HTML bruto quando não há data-object no markup.
-  const rawImageRegex = /https?:\/\/i\.ibb\.co\/[^"'\s)]+/g;
-  let rawUrlMatch = rawImageRegex.exec(htmlText);
-  while (rawUrlMatch) {
-    const image = rawUrlMatch[0];
-    const fileName = image.split("/").pop() || "Imagem";
-    const cleanFileName = fileName.split("?")[0];
-    const title = cleanFileName;
-    const orderId = extractNumberFromText(cleanFileName);
-
-    // Mantemos apenas itens numerados para evitar capturar assets não relacionados.
-    if (orderId) {
-      parsedItems.push({
-        title,
-        image,
-        orderId
-      });
-    }
-
-    rawUrlMatch = rawImageRegex.exec(htmlText);
-  }
-
-  if (parsedItems.length) {
-    return parsedItems;
-  }
-
-  // Fallback para respostas em Markdown (ex.: r.jina.ai).
-  const markdownRegex = /\[!\[[^\]]*?:\s*([^\]]+)\]\((https?:\/\/[^)]+)\)\]/g;
-  let match = markdownRegex.exec(htmlText);
-  while (match) {
-    const title = match[1] || "Imagem";
-    const image = match[2];
-
-    parsedItems.push({
-      title,
-      image,
-      orderId: extractNumberFromText(title)
-    });
-
-    match = markdownRegex.exec(htmlText);
-  }
-
-  return parsedItems;
-}
-
-function extractNextAlbumPageQuery(htmlText) {
-  if (!htmlText) return null;
-  const match = htmlText.match(/page=\d+&(?:amp;)?seek=[^"'\s<]+/i);
-  return match ? match[0].replace(/amp;/g, "") : null;
-}
-
-function buildAlbumPageUrl(albumUrl, sortQuery = "", nextQuery = "") {
-  const url = new URL(albumUrl);
-  const params = new URLSearchParams(url.search);
-
-  if (sortQuery) {
-    const sortParams = new URLSearchParams(sortQuery);
-    sortParams.forEach((value, key) => {
-      params.set(key, value);
-    });
-  }
-
-  if (nextQuery) {
-    const nextParams = new URLSearchParams(nextQuery);
-    const page = nextParams.get("page");
-    const seek = nextParams.get("seek");
-    if (page) params.set("page", page);
-    if (seek) params.set("seek", seek);
-  }
-
-  url.search = params.toString();
-  return url.toString();
-}
-
-function dedupeAlbumItems(items) {
-  const seenImages = new Set();
-  const unique = [];
-
-  items.forEach((item) => {
-    if (!item?.image || seenImages.has(item.image)) return;
-    seenImages.add(item.image);
-    unique.push(item);
-  });
-
-  return unique;
-}
-
-function extractAlbumImageCount(htmlText) {
-  if (!htmlText) return 0;
-  const countMatch = htmlText.match(/data-text="image-count"\s*>\s*(\d+)/i);
-  if (!countMatch) return 0;
-  return Number.parseInt(countMatch[1], 10) || 0;
-}
-
-function getCachedAlbumItems(albumUrl) {
-  const now = Date.now();
-  const memoryEntry = featuredAlbumCache.get(albumUrl);
-  if (memoryEntry && now - memoryEntry.timestamp < FEATURED_ALBUM_CACHE_TTL_MS) {
-    return memoryEntry.items;
-  }
-
-  try {
-    const raw = window.localStorage.getItem(`featured-album-cache:${albumUrl}`);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw);
-    if (!parsed?.timestamp || !Array.isArray(parsed?.items)) return null;
-    if (now - parsed.timestamp >= FEATURED_ALBUM_CACHE_TTL_MS) return null;
-
-    featuredAlbumCache.set(albumUrl, {
-      timestamp: parsed.timestamp,
-      items: parsed.items
-    });
-
-    return parsed.items;
-  } catch {
-    return null;
-  }
-}
-
-function setCachedAlbumItems(albumUrl, items) {
-  const payload = {
-    timestamp: Date.now(),
-    items
-  };
-
-  featuredAlbumCache.set(albumUrl, payload);
-
-  try {
-    window.localStorage.setItem(`featured-album-cache:${albumUrl}`, JSON.stringify(payload));
-  } catch {
-    // Se localStorage estiver indisponivel, mantemos apenas cache em memoria.
-  }
-}
-
-async function fetchAlbumItemsFromUrl(albumUrl) {
-  const cached = getCachedAlbumItems(albumUrl);
-  if (cached?.length) {
-    return cached;
-  }
-
-  const MAX_PAGES = 6;
-
-  for (const buildUrl of FEATURED_ALBUM_FETCHERS) {
-    const allItems = [];
-    let expectedCount = 0;
-
-    for (const sortQuery of FEATURED_ALBUM_SORT_QUERIES) {
-      const visitedQueries = new Set();
-      let nextQuery = "";
-      let pageCount = 0;
-
-      while (pageCount < MAX_PAGES) {
-        const currentAlbumUrl = buildAlbumPageUrl(albumUrl, sortQuery, nextQuery);
-        const candidateUrl = buildUrl(currentAlbumUrl);
-        const htmlText = await fetchTextWithTimeout(candidateUrl);
-        if (!htmlText) break;
-
-        if (!expectedCount) {
-          expectedCount = extractAlbumImageCount(htmlText);
-        }
-
-        const pageItems = parseAlbumItemsFromHtml(htmlText);
-        if (pageItems.length) {
-          allItems.push(...pageItems);
-          const uniqueCount = dedupeAlbumItems(allItems).length;
-          if (expectedCount && uniqueCount >= expectedCount) {
-            const completeItems = dedupeAlbumItems(allItems);
-            setCachedAlbumItems(albumUrl, completeItems);
-            return completeItems;
-          }
-        }
-
-        const discoveredNextQuery = extractNextAlbumPageQuery(htmlText);
-        if (!discoveredNextQuery || visitedQueries.has(discoveredNextQuery)) {
-          break;
-        }
-
-        visitedQueries.add(discoveredNextQuery);
-        nextQuery = discoveredNextQuery;
-        pageCount += 1;
-      }
-
-      const partialUniqueCount = dedupeAlbumItems(allItems).length;
-      if (expectedCount && partialUniqueCount >= expectedCount) {
-        break;
-      }
-    }
-
-    const items = dedupeAlbumItems(allItems);
-
-    if (items.length) {
-      setCachedAlbumItems(albumUrl, items);
-      return items;
-    }
-  }
-
-  return [];
-}
-
-function buildComparisonItems(sketchImages, digitalImages) {
-  const sketchByNumber = buildOrderedCandidatesByNumber(sketchImages);
-  const digitalByNumber = buildOrderedCandidatesByNumber(digitalImages);
-
-  const pairedNumbers = [...sketchByNumber.keys()]
-    .filter((numberId) => digitalByNumber.has(numberId))
-    .sort((a, b) => (FEATURED_ALBUM_SORT_ASC ? Number(a) - Number(b) : Number(b) - Number(a)));
-
-  if (pairedNumbers.length >= FEATURED_ALBUM_MIN_MATCHES) {
-    return pairedNumbers.map((numberId) => ({
-      title: `Comparação ${String(numberId).padStart(2, "0")}`,
-      sketchImage: sketchByNumber.get(numberId)[0].image,
-      digitalImage: digitalByNumber.get(numberId)[0].image,
-      sketchCandidates: sketchByNumber.get(numberId).map((item) => item.image),
-      digitalCandidates: digitalByNumber.get(numberId).map((item) => item.image),
-      compareId: numberId
-    }));
-  }
-
-  const fallbackSize = Math.min(sketchImages.length, digitalImages.length);
-  return Array.from({ length: fallbackSize }).map((_, index) => ({
-    title: `Comparação ${String(index + 1).padStart(2, "0")}`,
-    sketchImage: sketchImages[index].image,
-    digitalImage: digitalImages[index].image,
-    compareId: String(index + 1)
-  }));
-}
-
-function setupFeaturedLazyObserver() {
-  if (!featuredCarousel) return;
-
-  if (!featuredCarouselState.lazyObserver) {
-    featuredCarouselState.lazyObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const img = entry.target;
-        const source = img.getAttribute("data-src");
-        if (source) {
-          img.src = source;
-          img.removeAttribute("data-src");
-          img.classList.add("loaded");
-        }
-        observer.unobserve(img);
-      });
-    }, {
-      root: featuredCarousel,
-      rootMargin: "220px 0px",
-      threshold: 0.01
-    });
-  }
-
-  featuredCarousel.querySelectorAll("img[data-src]").forEach((img) => {
-    featuredCarouselState.lazyObserver.observe(img);
-  });
-}
-
-function setupFeaturedLastItemObserver() {
-  if (!featuredCarousel || !featuredCarouselItems.length) return;
-
-  if (!featuredCarouselState.lastItemObserver) {
-    featuredCarouselState.lastItemObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        renderMoreFeaturedItems(FEATURED_BATCH_SIZE);
-      });
-    }, {
-      root: featuredCarousel,
-      rootMargin: "240px 0px",
-      threshold: 0.01
-    });
-  }
-
-  featuredCarouselState.lastItemObserver.disconnect();
-  const lastItem = featuredCarousel.querySelector(".featured-item:last-child");
-  if (lastItem) {
-    featuredCarouselState.lastItemObserver.observe(lastItem);
-  }
-}
-
-function renderFeaturedStatus(message, type = "info") {
-  if (!featuredCarousel) return;
-  featuredCarousel.innerHTML = `<div class="featured-status featured-status-${type}" role="status">${message}</div>`;
-}
-
-function createFeaturedCard(itemData) {
-  const item = document.createElement("article");
-  item.className = "featured-item";
-
-  const itemTitle = itemData.title || "Comparação";
-
-  item.addEventListener("click", () => {
-    openCompareModal(itemData);
-  });
-
-  item.innerHTML = `
-    <div class="before-after-preview" style="--split:50%;" aria-hidden="true">
-      <img src="${IMAGE_PLACEHOLDER}" alt="${itemTitle} - desenho" loading="lazy" decoding="async" />
-      <div class="before-after-overlay">
-        <img src="${IMAGE_PLACEHOLDER}" alt="${itemTitle} - digitalizado" loading="lazy" decoding="async" />
-      </div>
-      <div class="before-after-handle">
-        <span class="compare-arrow compare-arrow-left">‹</span>
-        <span class="compare-arrow compare-arrow-right">›</span>
-      </div>
-    </div>
-    <div class="body">
-      <p class="project-meta">${FEATURED_COMPARE_LABEL}</p>
-      <h3>${itemTitle}</h3>
-      <p>Clique para abrir em tela cheia e arrastar a linha de comparação.</p>
-    </div>
-  `;
-
-  const sketchImageEl = item.querySelector(".before-after-preview > img");
-  const digitalImageEl = item.querySelector(".before-after-overlay img");
-
-  applyImageCandidatesWithFallback(
-    sketchImageEl,
-    itemData.sketchCandidates || [itemData.sketchImage],
-    `${itemTitle} - desenho`
-  );
-  applyImageCandidatesWithFallback(
-    digitalImageEl,
-    itemData.digitalCandidates || [itemData.digitalImage],
-    `${itemTitle} - digitalizado`
-  );
-
-  return item;
-}
-
-function renderMoreFeaturedItems(amount = FEATURED_BATCH_SIZE) {
-  if (!featuredCarousel || !featuredCarouselItems.length) return;
-
-  const start = featuredCarouselState.renderedCount;
-  const end = Math.min(start + amount, featuredCarouselItems.length);
-  if (start >= end) return;
-
-  const fragment = document.createDocumentFragment();
-
-  for (let index = start; index < end; index += 1) {
-    fragment.appendChild(createFeaturedCard(featuredCarouselItems[index]));
-  }
-
-  featuredCarousel.appendChild(fragment);
-  featuredCarouselState.renderedCount = end;
-  setupFeaturedLazyObserver();
-  setupFeaturedLastItemObserver();
-}
-
-function loadMoreFeaturedItemsIfNeeded() {
-  if (!featuredCarousel || !featuredCarouselItems.length) return;
-
-  const nearEnd = featuredCarousel.scrollLeft + featuredCarousel.clientWidth >= featuredCarousel.scrollWidth - featuredCarousel.clientWidth * 0.9;
-  if (nearEnd) {
-    renderMoreFeaturedItems(FEATURED_BATCH_SIZE);
-  }
-}
-
-async function hydrateFeaturedCarouselFromImgBB() {
-  renderFeaturedStatus(FEATURED_STATUS_MESSAGES.loading, "loading");
-
-  try {
-    const [sketchAlbumImages, digitalAlbumImages] = await Promise.all([
-      fetchAlbumItemsFromUrl(FEATURED_ALBUM_URLS.sketch),
-      fetchAlbumItemsFromUrl(FEATURED_ALBUM_URLS.digital)
-    ]);
-
-    const sketchImages = sketchAlbumImages;
-    const digitalImages = digitalAlbumImages;
-
-    if (!sketchImages.length || !digitalImages.length) {
-      renderFeaturedStatus(FEATURED_STATUS_MESSAGES.notFound, "error");
-      return;
-    }
-
-    featuredCarouselItems = buildComparisonItems(sketchImages, digitalImages);
-
-    if (!featuredCarouselItems.length) {
-      renderFeaturedStatus(FEATURED_STATUS_MESSAGES.noPairs, "error");
-      return;
-    }
-
-    featuredCarousel.innerHTML = "";
-    featuredCarouselState.renderedCount = 0;
-    renderMoreFeaturedItems(FEATURED_BATCH_SIZE);
-    renderMoreFeaturedItems(Math.min(2, featuredCarouselItems.length - featuredCarouselState.renderedCount));
-  } catch {
-    renderFeaturedStatus(FEATURED_STATUS_MESSAGES.failed, "error");
-  }
-}
 
 const githubProfileData = {
   name: "Yan Cauê",
@@ -906,6 +848,7 @@ function renderProjects() {
           src="${project.link}"
           title="Pré-visualização de ${project.title}"
           loading="lazy"
+          scrolling="no"
           referrerpolicy="no-referrer-when-downgrade"
         ></iframe>
       </div>
@@ -922,93 +865,218 @@ function renderProjects() {
   });
 }
 
+function createComparisonHandle(label) {
+  const handle = document.createElement("button");
+  handle.type = "button";
+  handle.className = "before-after-handle";
+  handle.setAttribute("role", "slider");
+  handle.setAttribute("aria-label", `Revelar versão digitalizada de ${label}`);
+  handle.setAttribute("aria-valuemin", "0");
+  handle.setAttribute("aria-valuemax", "100");
+  handle.setAttribute("aria-valuenow", "50");
+  handle.setAttribute("aria-valuetext", "50% da versão digitalizada revelada");
+  handle.innerHTML = `
+    <span class="compare-arrow compare-arrow-left" aria-hidden="true">‹</span>
+    <span class="compare-arrow compare-arrow-right" aria-hidden="true">›</span>
+  `;
+  return handle;
+}
+
+function setComparisonSplit(stage, percentage) {
+  const split = Math.min(Math.max(percentage, 0), 100);
+  const value = Math.round(split);
+  stage.dataset.split = String(value);
+  stage.style.setProperty("--split", `${value}%`);
+
+  const handle = stage.querySelector(".before-after-handle");
+  if (handle) {
+    handle.setAttribute("aria-valuenow", String(value));
+    handle.setAttribute("aria-valuetext", `${value}% da versão digitalizada revelada`);
+  }
+}
+
+function updateComparisonFromPointer(stage, clientX) {
+  const bounds = stage.getBoundingClientRect();
+  if (!bounds.width) return;
+  setComparisonSplit(stage, ((clientX - bounds.left) / bounds.width) * 100);
+}
+
+function setupComparisonSlider(stage) {
+  if (!stage || stage.dataset.sliderReady === "true") return;
+
+  const handle = stage.querySelector(".before-after-handle");
+  if (!handle) return;
+
+  stage.dataset.sliderReady = "true";
+  setComparisonSplit(stage, 50);
+
+  handle.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    stage.setPointerCapture(event.pointerId);
+    stage.classList.add("is-dragging");
+    updateComparisonFromPointer(stage, event.clientX);
+  });
+
+  stage.addEventListener("pointermove", (event) => {
+    if (stage.hasPointerCapture(event.pointerId)) {
+      updateComparisonFromPointer(stage, event.clientX);
+    }
+  });
+
+  const endDrag = (event) => {
+    if (stage.hasPointerCapture(event.pointerId)) {
+      stage.releasePointerCapture(event.pointerId);
+    }
+    stage.classList.remove("is-dragging");
+  };
+
+  stage.addEventListener("pointerup", endDrag);
+  stage.addEventListener("pointercancel", endDrag);
+  stage.addEventListener("lostpointercapture", () => {
+    stage.classList.remove("is-dragging");
+  });
+
+  handle.addEventListener("keydown", (event) => {
+    const current = Number(stage.dataset.split || 50);
+    let next = current;
+
+    if (event.key === "ArrowLeft" || event.key === "ArrowDown") next -= 2;
+    else if (event.key === "ArrowRight" || event.key === "ArrowUp") next += 2;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = 100;
+    else return;
+
+    event.preventDefault();
+    setComparisonSplit(stage, next);
+  });
+}
+
+function createFeaturedCard(itemData) {
+  const card = document.createElement("article");
+  card.className = "featured-item";
+  card.dataset.featuredId = itemData.id;
+
+  const preview = document.createElement("div");
+  preview.className = "before-after-preview";
+
+  const sketchImage = document.createElement("img");
+  sketchImage.src = itemData.sketch;
+  sketchImage.alt = `${itemData.title} — esboço`;
+  sketchImage.loading = "lazy";
+  sketchImage.decoding = "async";
+
+  const digitalImage = document.createElement("img");
+  digitalImage.src = itemData.digital;
+  digitalImage.alt = `${itemData.title} — versão digitalizada`;
+  digitalImage.loading = "lazy";
+  digitalImage.decoding = "async";
+
+  const overlay = document.createElement("div");
+  overlay.className = "before-after-overlay";
+  overlay.append(digitalImage);
+
+  const sketchLabel = document.createElement("span");
+  sketchLabel.className = "comparison-label comparison-label-sketch";
+  sketchLabel.textContent = "ESBOÇO";
+
+  const digitalLabel = document.createElement("span");
+  digitalLabel.className = "comparison-label comparison-label-digital";
+  digitalLabel.textContent = "DIGITALIZADO";
+
+  preview.append(
+    sketchImage,
+    overlay,
+    sketchLabel,
+    digitalLabel,
+    createComparisonHandle(itemData.title)
+  );
+  setupComparisonSlider(preview);
+
+  const body = document.createElement("div");
+  body.className = "body";
+
+  const title = document.createElement("h3");
+  title.textContent = itemData.title;
+  const instructions = document.createElement("p");
+  instructions.textContent = "Arraste a divisória ou use as setas do teclado.";
+  body.append(title, instructions);
+  card.append(preview, body);
+
+  card.addEventListener("click", (event) => {
+    if (event.target.closest(".before-after-preview")) return;
+    openCompareModal(itemData);
+  });
+
+  return card;
+}
+
 function renderFeaturedCarousel() {
-  renderFeaturedStatus("Preparando galeria dinâmica...", "loading");
+  if (!featuredCarousel) return;
+  const cards = featuredCarouselItems.map((item) => createFeaturedCard(item));
+  featuredCarousel.classList.toggle("single-item", cards.length === 1);
+  featuredCarousel.replaceChildren(...cards);
+}
+
+function createCaptionedGalleryItem(item) {
+  const figure = document.createElement("figure");
+  figure.className = "gallery-item captioned-gallery-item reveal";
+
+  const image = document.createElement("img");
+  image.src = item.image;
+  image.alt = item.title;
+  image.loading = "lazy";
+  image.decoding = "async";
+
+  const caption = document.createElement("figcaption");
+  caption.className = "gallery-caption";
+
+  const title = document.createElement("strong");
+  title.textContent = item.title;
+
+  const comment = document.createElement("p");
+  comment.textContent = item.caption;
+
+  caption.append(title, comment);
+  figure.append(image, caption);
+  figure.addEventListener("click", () => openLightbox(item.image, item.title));
+  return figure;
 }
 
 function renderGallery() {
-  galleryGrid.innerHTML = "";
+  if (!galleryGrid) return;
 
-  projects.forEach((project) => {
-    project.images.forEach((image, index) => {
-      const figure = document.createElement("figure");
-      figure.className = "gallery-item reveal";
-      figure.innerHTML = `
-        <img src="${image}" alt="${project.title} - imagem ${index + 1}" loading="lazy" decoding="async" />
-      `;
-
-      figure.addEventListener("click", () => openLightbox(image, `${project.title} - imagem ${index + 1}`));
-      galleryGrid.appendChild(figure);
-    });
-  });
+  galleryGrid.replaceChildren(...socialMediaGalleryItems.map(createCaptionedGalleryItem));
 }
 
 function renderPhotographyGallery() {
   if (!photographyGrid) return;
 
-  photographyGrid.innerHTML = "";
-
-  photographyGalleryItems.forEach((item, index) => {
-    const figure = document.createElement("figure");
-    figure.className = "gallery-item reveal";
-    figure.innerHTML = `
-      <img src="${item.image}" alt="${item.title} - fotografia ${index + 1}" loading="lazy" decoding="async" />
-    `;
-
-    figure.addEventListener("click", () => openLightbox(item.image, `${item.title} - fotografia ${index + 1}`));
-    photographyGrid.appendChild(figure);
-  });
+  photographyGrid.replaceChildren(...photographyGalleryItems.map(createCaptionedGalleryItem));
 }
 
 function renderFashionGallery() {
   if (!fashionGrid) return;
 
-  fashionGrid.innerHTML = "";
-
-  fashionDesignGalleryItems.forEach((item, index) => {
-    const figure = document.createElement("figure");
-    figure.className = "gallery-item reveal";
-    figure.innerHTML = `
-      <img src="${item.image}" alt="${item.title} - moda ${index + 1}" loading="lazy" decoding="async" />
-    `;
-
-    figure.addEventListener("click", () => openLightbox(item.image, `${item.title} - moda ${index + 1}`));
-    fashionGrid.appendChild(figure);
-  });
+  fashionGrid.replaceChildren(...fashionDesignGalleryItems.map(createCaptionedGalleryItem));
 }
 
 function renderPrintsGallery() {
   if (!printsGrid) return;
 
-  printsGrid.innerHTML = "";
-
-  printsGalleryItems.forEach((item, index) => {
-    const figure = document.createElement("figure");
-    figure.className = "gallery-item reveal";
-    figure.innerHTML = `
-      <img src="${item.image}" alt="${item.title} - estampa ${index + 1}" loading="lazy" decoding="async" />
-    `;
-
-    figure.addEventListener("click", () => openLightbox(item.image, `${item.title} - estampa ${index + 1}`));
-    printsGrid.appendChild(figure);
-  });
+  printsGrid.replaceChildren(...printsGalleryItems.map(createCaptionedGalleryItem));
 }
 
 function renderBrandIdentityGallery() {
   if (!brandIdentityGrid) return;
 
-  brandIdentityGrid.innerHTML = "";
+  brandIdentityGrid.replaceChildren(...brandIdentityGalleryItems.map(createCaptionedGalleryItem));
+}
 
-  brandIdentityGalleryItems.forEach((item, index) => {
-    const figure = document.createElement("figure");
-    figure.className = "gallery-item reveal";
-    figure.innerHTML = `
-      <img src="${item.image}" alt="${item.title} - branding ${index + 1}" loading="lazy" decoding="async" />
-    `;
+function renderVectorizationGallery() {
+  if (!vectorizationGrid) return;
 
-    figure.addEventListener("click", () => openLightbox(item.image, `${item.title} - branding ${index + 1}`));
-    brandIdentityGrid.appendChild(figure);
-  });
+  vectorizationGrid.replaceChildren(...vectorizationGalleryItems.map(createCaptionedGalleryItem));
 }
 
 function openLightbox(src, alt) {
@@ -1023,76 +1091,19 @@ function closeLightbox() {
   lightbox.setAttribute("aria-hidden", "true");
 }
 
-function clamp(value, min, max) {
-  return Math.min(Math.max(value, min), max);
-}
-
-function setCompareSplit(percent) {
-  const normalized = clamp(percent, 0, 100);
-  compareState.split = normalized;
-
-  if (compareStage) {
-    compareStage.style.setProperty("--split", `${normalized}%`);
-  }
-}
-
-function updateCompareSplitFromPointer(clientX) {
-  if (!compareStage) return;
-  const rect = compareStage.getBoundingClientRect();
-  if (!rect.width) return;
-
-  const percent = ((clientX - rect.left) / rect.width) * 100;
-  setCompareSplit(percent);
-}
-
-function updateCompareStageRatio(width, height) {
-  if (!compareStage || !width || !height) return;
-
-  const ratio = width / height;
-  compareStage.style.setProperty("--compare-ratio", `${width} / ${height}`);
-  compareStage.style.setProperty("--compare-ratio-value", String(ratio));
-}
-
-function syncCompareStageWithImageSize() {
-  if (compareBaseImage?.naturalWidth && compareBaseImage?.naturalHeight) {
-    updateCompareStageRatio(compareBaseImage.naturalWidth, compareBaseImage.naturalHeight);
-    return;
-  }
-
-  if (compareOverlayImage?.naturalWidth && compareOverlayImage?.naturalHeight) {
-    updateCompareStageRatio(compareOverlayImage.naturalWidth, compareOverlayImage.naturalHeight);
-  }
-}
-
 function openCompareModal(itemData) {
-  if (!compareModal || !compareBaseImage || !compareOverlayImage) return;
+  if (!compareModal || !compareStage || !compareBaseImage || !compareOverlayImage) return;
 
-  compareStage?.style.setProperty("--compare-ratio", "9 / 16");
-  compareStage?.style.setProperty("--compare-ratio-value", "0.5625");
-
-  applyImageCandidatesWithFallback(
-    compareBaseImage,
-    itemData.sketchCandidates || [itemData.sketchImage],
-    `${itemData.title} - versão desenhada`
-  );
-  applyImageCandidatesWithFallback(
-    compareOverlayImage,
-    itemData.digitalCandidates || [itemData.digitalImage],
-    `${itemData.title} - versão digitalizada`
-  );
-
-  if (compareBaseImage.complete || compareOverlayImage.complete) {
-    syncCompareStageWithImageSize();
-  }
-
-  compareBaseImage.addEventListener("load", syncCompareStageWithImageSize, { once: true });
-  compareOverlayImage.addEventListener("load", syncCompareStageWithImageSize, { once: true });
+  compareBaseImage.src = itemData.sketch;
+  compareBaseImage.alt = `${itemData.title} — esboço`;
+  compareOverlayImage.src = itemData.digital;
+  compareOverlayImage.alt = `${itemData.title} — versão digitalizada`;
 
   if (compareModalCaption) {
-    compareModalCaption.textContent = `${itemData.title} • arraste a linha para comparar as versões`;
+    compareModalCaption.textContent = `${itemData.title} — arraste a divisória ou use as setas do teclado`;
   }
 
-  setCompareSplit(50);
+  setComparisonSplit(compareStage, 50);
   compareModal.classList.add("active");
   compareModal.setAttribute("aria-hidden", "false");
   document.body.classList.add("modal-open");
@@ -1103,41 +1114,32 @@ function closeCompareModal() {
   compareModal.classList.remove("active");
   compareModal.setAttribute("aria-hidden", "true");
   document.body.classList.remove("modal-open");
-  compareState.active = false;
 }
 
 function setupCarouselControls() {
-  const nextBtn = document.getElementById("carousel-next");
-  const prevBtn = document.getElementById("carousel-prev");
+  if (!featuredCarousel) return;
 
-  const getStep = () => Math.max(featuredCarousel.clientWidth * 0.8, 260);
+  const nextButton = document.getElementById("carousel-next");
+  const previousButton = document.getElementById("carousel-prev");
 
-  nextBtn.addEventListener("click", () => {
-    featuredCarousel.scrollBy({ left: getStep(), behavior: "smooth" });
-    requestAnimationFrame(loadMoreFeaturedItemsIfNeeded);
-  });
+  const updateControls = () => {
+    const maxScroll = featuredCarousel.scrollWidth - featuredCarousel.clientWidth;
+    if (previousButton) previousButton.disabled = maxScroll <= 1 || featuredCarousel.scrollLeft <= 1;
+    if (nextButton) nextButton.disabled = maxScroll <= 1 || featuredCarousel.scrollLeft >= maxScroll - 1;
+  };
 
-  prevBtn.addEventListener("click", () => {
-    featuredCarousel.scrollBy({ left: -getStep(), behavior: "smooth" });
-    requestAnimationFrame(loadMoreFeaturedItemsIfNeeded);
-  });
+  const scrollCarousel = (direction) => {
+    featuredCarousel.scrollBy({
+      left: direction * Math.max(featuredCarousel.clientWidth * 0.8, 260),
+      behavior: "smooth"
+    });
+  };
 
-  featuredCarousel.addEventListener("scroll", () => {
-    loadMoreFeaturedItemsIfNeeded();
-  }, { passive: true });
-
-  // Swipe mobile
-  let startX = 0;
-  featuredCarousel.addEventListener("touchstart", (e) => {
-    startX = e.changedTouches[0].clientX;
-  }, { passive: true });
-
-  featuredCarousel.addEventListener("touchend", (e) => {
-    const delta = e.changedTouches[0].clientX - startX;
-    if (delta < -40) featuredCarousel.scrollBy({ left: getStep(), behavior: "smooth" });
-    if (delta > 40) featuredCarousel.scrollBy({ left: -getStep(), behavior: "smooth" });
-    requestAnimationFrame(loadMoreFeaturedItemsIfNeeded);
-  }, { passive: true });
+  previousButton?.addEventListener("click", () => scrollCarousel(-1));
+  nextButton?.addEventListener("click", () => scrollCarousel(1));
+  featuredCarousel.addEventListener("scroll", updateControls, { passive: true });
+  window.addEventListener("resize", updateControls);
+  updateControls();
 }
 
 function setupGallerySliders() {
@@ -1379,7 +1381,7 @@ function setupLightbox() {
 }
 
 function setupCompareModal() {
-  if (!compareModal || !compareModalClose || !compareStage || !compareStageHandle) return;
+  if (!compareModal || !compareModalClose || !compareStage) return;
 
   compareModalClose.addEventListener("click", closeCompareModal);
 
@@ -1389,44 +1391,7 @@ function setupCompareModal() {
     }
   });
 
-  const beginDrag = (clientX) => {
-    compareState.active = true;
-    updateCompareSplitFromPointer(clientX);
-  };
-
-  const dragMove = (clientX) => {
-    if (!compareState.active) return;
-    updateCompareSplitFromPointer(clientX);
-  };
-
-  const endDrag = () => {
-    compareState.active = false;
-  };
-
-  compareStage.addEventListener("mousedown", (event) => {
-    event.preventDefault();
-    beginDrag(event.clientX);
-  });
-
-  window.addEventListener("mousemove", (event) => {
-    dragMove(event.clientX);
-  });
-
-  window.addEventListener("mouseup", endDrag);
-
-  compareStage.addEventListener("touchstart", (event) => {
-    const touch = event.touches[0];
-    if (!touch) return;
-    beginDrag(touch.clientX);
-  }, { passive: true });
-
-  window.addEventListener("touchmove", (event) => {
-    const touch = event.touches[0];
-    if (!touch) return;
-    dragMove(touch.clientX);
-  }, { passive: true });
-
-  window.addEventListener("touchend", endDrag, { passive: true });
+  setupComparisonSlider(compareStage);
 }
 
 function applyTheme(themeName) {
@@ -1673,6 +1638,7 @@ async function init() {
   renderFashionGallery();
   renderPrintsGallery();
   renderBrandIdentityGallery();
+  renderVectorizationGallery();
 
   setupCarouselControls();
   setupGallerySliders();
@@ -1687,8 +1653,6 @@ async function init() {
   setupRevealAnimation();
   setupActiveNavSection();
   setupParticleBackground();
-
-  await hydrateFeaturedCarouselFromImgBB();
 }
 
 init();
