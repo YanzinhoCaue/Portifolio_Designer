@@ -823,11 +823,11 @@ body.light-theme .theme-icon.icon-moon {
 .software-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-auto-rows: 1fr;
   gap: 16px;
 }
 
 .software-card {
-  align-self: start;
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 16px;
